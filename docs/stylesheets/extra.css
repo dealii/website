@@ -36,3 +36,61 @@ display: none;
     padding: 0.4em;
   }
 }
+
+/* Header logo: show the mark larger than Material's default 1.2rem, with
+   0.4rem of space above and below (the header row grows to 2.8rem). */
+.md-header__button.md-logo {
+  margin-block: 0;
+  padding: 0.4rem 0.2rem;
+}
+.md-header__button.md-logo img,
+.md-header__button.md-logo svg {
+  height: 2rem;
+}
+
+/* Full logo with wordmark at the top of the main page */
+.md-typeset .landing-logo {
+  display: block;
+  width: min(100%, 19.5rem);
+  height: auto;
+  margin: 0 0 1.5rem;
+}
+
+/* Space Grotesk (SIL OFL 1.1, see assets/fonts/OFL.txt), the typeface of the
+   deal.II wordmark, for the site title in the header. Self-hosted, Latin subset. */
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/SpaceGrotesk-Bold.woff2") format("woff2");
+}
+.md-header__title {
+  font-family: "Space Grotesk", var(--md-text-font-family), sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  /* ss05: slab-serif "I", so "deal.II" reads as in the logo, not "deal.ll" */
+  font-feature-settings: "ss05" 1;
+}
+/* Halve the visible gap between header logo and title (Material: 1rem margin) */
+[dir=ltr] .md-header__title { margin-left: 0.3rem; }
+[dir=rtl] .md-header__title { margin-right: 0.3rem; }
+
+/* Logo page: previews on their intended background */
+.md-typeset .logo-preview {
+  padding: 1.5rem 2rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.2rem;
+  background: #ffffff;
+}
+.md-typeset .logo-preview img {
+  display: block;
+  width: min(100%, 19.5rem);
+  height: auto;
+}
+.md-typeset .logo-preview--dark {
+  background: #546d78;  /* header color (Material blue grey) */
+}
+.md-typeset .logo-preview--mark img {
+  width: 6rem;
+}

@@ -45,6 +45,7 @@ symlinks = [
     "large_assets/workshops/workshop-2024",
     "large_assets/reports",
     "large_assets/images",
+    "large_assets/logo",
 ]
 
 def on_post_build(**kwargs):

@@ -3,6 +3,8 @@ title: deal.II
 ---
 #
 
+<img src="assets/deal.II-logo-web.svg" alt="deal.II" class="landing-logo">
+
 !!! note ""
 
     <b>What it is</b>: A C++ software library supporting the creation of finite element codes and an open community of users and developers. ([About deal.II](about/index.md))

@@ -23,6 +23,7 @@ nav:
       - Publications using deal.II: community/publications.md
       - Best papers: community/best_paper_award.md
     - Funding: about/funding.md
+    - Logo: about/logo.md
   - Current Release:
     - current_release/index.md
     - Download: current_release/download.md
@@ -60,6 +61,7 @@ markdown_extensions:
 
 theme:
   name: material
+  custom_dir: overrides
   features:
     - navigation.tabs
     - navigation.sections
@@ -76,7 +78,7 @@ theme:
     code: Roboto Mono
   icon:
     repo: fontawesome/brands/github
-  logo:    assets/clover57.png
+  logo:    assets/logo-mark-header.svg
   favicon: assets/favicon.png
   palette:
     - media: "(prefers-color-scheme: light)"
@@ -90,4 +92,4 @@ extra:
   generator: false
 extra_css:
   - stylesheets/extra.css
-copyright: Copyright &copy; 2023 - 2024 by the deal.II authors
+copyright: Copyright &copy; 2023 - 2026 by the deal.II authors
