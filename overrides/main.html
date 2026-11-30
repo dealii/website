@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  <!-- theme.favicon (assets/favicon.png, 32x32) is emitted by the base template;
+       add the scalable icon and the iOS home-screen icon. /favicon.ico is
+       served from docs/ for clients that request it directly. -->
+  <link rel="icon" href="{{ 'assets/favicon.svg' | url }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ 'assets/apple-touch-icon.png' | url }}">
+{% endblock %}
