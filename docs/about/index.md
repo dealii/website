@@ -2,6 +2,7 @@
 [Getting Help](/getting_help/){ .md-button #mobile-nav-button }
 [Community](/community/){ .md-button #mobile-nav-button }
 [Funding](/about/funding/){ .md-button #mobile-nav-button }
+[Logo](logo.md){ .md-button #mobile-nav-button }
 
 About
 =======
