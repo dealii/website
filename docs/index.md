@@ -37,6 +37,10 @@ deal.II provides resources to learn and ask for help!
 News
 ----
 
+- 2026/12/04: Congratulations to M. Fraters, M. Billen, J. Naliboff, L. Staisch, J. Watt, and H. Li,
+winners of the [best deal.II-based paper award of 2025](community/best_paper_award.md) for
+"Using subducting plate motion to constrain Cascadia slab geometry and interface strength"!
+
 - 2026/08/09: **Version 9.8.0 released**:
 deal.II version 9.8.0 was released today. A full list of changes can be found [here](https://dealii.org/developer/doxygen/deal.II/changes_between_9_7_1_and_9_8_0.html) and a long description of changes is in the manuscript [here](https://dealii.org/deal98-preprint.pdf). Download links are on the [download](current_release/download.md) page, or the [release page on github](https://github.com/dealii/dealii/releases).
 
