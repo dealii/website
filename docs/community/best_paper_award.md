@@ -13,6 +13,28 @@ deal.II. The criteria for this award are:
 - Quality of the visualizations shown in the paper.
 
 
+2025
+----
+
+Congratulations to Menno Fraters, Magali Billen, John Naliboff, Lydia Staisch,
+Janet Watt, and Haoyuan Li, winners of the 2025 award! Their 3D models of the
+Cascadia subduction zone, built with [ASPECT](https://aspect.geodynamics.org),
+use the motion of the subducting Juan de Fuca plate to constrain the shape of
+the slab and the strength of the plate interface. Very well deserved:
+
+> M. Fraters, M. Billen, J. Naliboff, L. Staisch, J. Watt, H. Li:
+>
+> _Using subducting plate motion to constrain Cascadia slab geometry and interface strength_
+>
+> Geochemistry, Geophysics, Geosystems, vol. 26(5), e2024GC011895, 2025.
+>
+> [[DOI: 10.1029/2024GC011895]](https://doi.org/10.1029/2024GC011895)
+> [[URL]](https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2024GC011895)
+>
+> ![Model results for the Cascadia subduction zone](../large_assets/best-paper-award/2025/cascadia_results_crop.jpg){ width="700" }
+>
+> ![Model setup for the Cascadia subduction zone](../large_assets/best-paper-award/2025/cascadia_setup.jpg){ width="600" }
+
 2024
 ----
 
