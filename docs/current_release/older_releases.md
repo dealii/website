@@ -1,6 +1,10 @@
 Older Releases
 ==============
 
+ -  Version 9.7.1:
+    [Github release page](https://github.com/dealii/dealii/releases/tag/v9.7.1)
+    and [generated documentation](https://dealii.org/9.7.0/index.html)
+
  -  Version 9.6.2:
     [Github release page](https://github.com/dealii/dealii/releases/tag/v9.6.2)
     and [generated documentation](https://dealii.org/9.6.0/index.html)
