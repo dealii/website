@@ -27,11 +27,11 @@ Development
 - a set of lecture slides and homework on using deal.II to solve transport phenomena problems in heat transfer and fluid dynamics
 { .card }
 
-[:fontawesome-solid-chart-line: Regression tests](https://dealii.org/regression_tests/reports/render.html?#!current.md){ .md-button .md-button--primary .center }<br>
+[:fontawesome-solid-chart-line: Regression tests](https://cdash.dealii.org/index.html){ .md-button .md-button--primary .center }<br>
 - status of daily regression testsuite run
 { .card }
 
-[:fontawesome-solid-chart-line: Performance tests](https://dealii.org/performance_tests/reports/render.html?#!current.md){ .md-button .md-button--primary .center }<br>
+[:fontawesome-solid-chart-line: Performance tests](https://cdash.dealii.org/performance.html){ .md-button .md-button--primary .center }<br>
 - to track regressions in performance over time
 { .card }
 
