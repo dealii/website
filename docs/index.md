@@ -9,7 +9,7 @@ title: deal.II
 
     <b>What it is</b>: A C++ software library supporting the creation of finite element codes and an open community of users and developers. ([About deal.II](about/index.md))
 
-    <b>Mission</b>: To provide well-documented tools to build finite element codes for a broad variety of PDEs, from laptops to supercomputers. ([deal.II documentation](https://dealii.org/current/doxygen/deal.II))
+    <b>Mission</b>: To provide well-documented tools to build finite element codes for a broad variety of PDEs, from laptops to supercomputers. ([deal.II documentation](/current/doxygen/deal.II/))
 
     <b>Vision</b>: To create an open, inclusive, participatory community providing users and developers with a state-of-the-art, comprehensive software library that constitutes the go-to solution for all finite element problems. ([Participate in deal.II](community/index.md))
 
@@ -20,7 +20,7 @@ title: deal.II
 deal.II is open source and available for free!
 { .card }
 
-[:fontawesome-solid-book: Documentation](https://dealii.org/current/doxygen/deal.II){ .md-button .md-button--primary .center }<br>
+[:fontawesome-solid-book: Documentation](/current/doxygen/deal.II/){ .md-button .md-button--primary .center }<br>
 deal.II has extensive documentation and tutorials!
 { .card }
 
@@ -42,27 +42,27 @@ winners of the [best deal.II-based paper award of 2025](community/best_paper_awa
 "Using subducting plate motion to constrain Cascadia slab geometry and interface strength"!
 
 - 2026/08/09: **Version 9.8.0 released**:
-deal.II version 9.8.0 was released today. A full list of changes can be found [here](https://dealii.org/developer/doxygen/deal.II/changes_between_9_7_1_and_9_8_0.html) and a long description of changes is in the manuscript [here](https://dealii.org/deal98-preprint.pdf). Download links are on the [download](current_release/download.md) page, or the [release page on github](https://github.com/dealii/dealii/releases).
+deal.II version 9.8.0 was released today. A full list of changes can be found [here](/developer/doxygen/deal.II/changes_between_9_7_1_and_9_8_0.html) and a long description of changes is in the manuscript [here](/deal98-preprint.pdf). Download links are on the [download](current_release/download.md) page, or the [release page on github](https://github.com/dealii/dealii/releases).
 
-- 2026/05/11: New tutorial programs [step-98](https://dealii.org/developer/doxygen/deal.II/step_98.html)
-and [step-100](https://dealii.org/developer/doxygen/deal.II/step_100.html): step-98 shows
+- 2026/05/11: New tutorial programs [step-98](/developer/doxygen/deal.II/step_98.html)
+and [step-100](/developer/doxygen/deal.II/step_100.html): step-98 shows
 how to solve two-dimensional magnetostatic curl-curl problems, and step-100 applies a
 discontinuous Petrov-Galerkin method to the time-harmonic Helmholtz equation.
 There are also several new code gallery programs:
-[Parallel implementation of heat equation](https://dealii.org/developer/doxygen/deal.II/code_gallery_Heat_Eqn_Parallel.html),
+[Parallel implementation of heat equation](/developer/doxygen/deal.II/code_gallery_Heat_Eqn_Parallel.html),
 a transient heat equation solver with adaptive mesh refinement and a parallel solver;
-[L-BFGS phasefield solver](https://dealii.org/developer/doxygen/deal.II/code_gallery_L_BFGS_phasefield_solver.html),
+[L-BFGS phasefield solver](/developer/doxygen/deal.II/code_gallery_L_BFGS_phasefield_solver.html),
 a limited-memory BFGS monolithic solver for phase-field crack simulations;
-[An agglomeration-based solver for the Poisson problem](https://dealii.org/developer/doxygen/deal.II/code_gallery_agglomeration_poisson.html),
+[An agglomeration-based solver for the Poisson problem](/developer/doxygen/deal.II/code_gallery_agglomeration_poisson.html),
 a discontinuous Galerkin solver for the Poisson problem on general polytopal meshes generated
 through mesh agglomeration;
-[An ALE approach for large-deformation thermoplasticity](https://dealii.org/developer/doxygen/deal.II/code_gallery_ALE_Finite_Strain_Plasticity.html),
+[An ALE approach for large-deformation thermoplasticity](/developer/doxygen/deal.II/code_gallery_ALE_Finite_Strain_Plasticity.html),
 an implementation of a large-deformation arbitrary Lagrangian-Eulerian finite-strain thermoplasticity solver;
-[Parallel flow routing](https://dealii.org/developer/doxygen/deal.II/code_gallery_parallel_flow_routing.html),
+[Parallel flow routing](/developer/doxygen/deal.II/code_gallery_parallel_flow_routing.html),
 a parallel solver for determining how much water is available at every point of a landscape;
-[Parallel Vibroacoustic Solver](https://dealii.org/developer/doxygen/deal.II/code_gallery_Parallel_Vibro_Acoustic_Solver.html),
+[Parallel Vibroacoustic Solver](/developer/doxygen/deal.II/code_gallery_Parallel_Vibro_Acoustic_Solver.html),
 a parallel frequency-domain vibroacoustic solver calculating the sound transmission loss of a concrete wall;
-and [Multilevel Monte Carlo for random Darcy flow](https://dealii.org/developer/doxygen/deal.II/code_gallery_MLMC_random_darcy_flow.html),
+and [Multilevel Monte Carlo for random Darcy flow](/developer/doxygen/deal.II/code_gallery_MLMC_random_darcy_flow.html),
 an implementation of a multilevel Monte Carlo method for random Darcy flow.
 
 - 2025/10/14: We wrote an editorial in SIAM News about mathematical software:

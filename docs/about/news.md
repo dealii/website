@@ -7,27 +7,27 @@ winners of the [best deal.II-based paper award of 2025](../community/best_paper_
 "Using subducting plate motion to constrain Cascadia slab geometry and interface strength"!
 
 2026/08/09: **Version 9.8.0 released**:
-deal.II version 9.8.0 was released today. A full list of changes can be found [here](https://dealii.org/developer/doxygen/deal.II/changes_between_9_7_1_and_9_8_0.html) and a long description of changes is in the manuscript [here](https://dealii.org/deal98-preprint.pdf). Download links are on the [download](../current_release/download.md) page, or the [release page on github](https://github.com/dealii/dealii/releases).
+deal.II version 9.8.0 was released today. A full list of changes can be found [here](/developer/doxygen/deal.II/changes_between_9_7_1_and_9_8_0.html) and a long description of changes is in the manuscript [here](/deal98-preprint.pdf). Download links are on the [download](../current_release/download.md) page, or the [release page on github](https://github.com/dealii/dealii/releases).
 
-2026/05/11: New tutorial programs [step-98](https://dealii.org/developer/doxygen/deal.II/step_98.html)
-and [step-100](https://dealii.org/developer/doxygen/deal.II/step_100.html): step-98 shows
+2026/05/11: New tutorial programs [step-98](/developer/doxygen/deal.II/step_98.html)
+and [step-100](/developer/doxygen/deal.II/step_100.html): step-98 shows
 how to solve two-dimensional magnetostatic curl-curl problems, and step-100 applies a
 discontinuous Petrov-Galerkin method to the time-harmonic Helmholtz equation.
 There are also several new code gallery programs:
-[Parallel implementation of heat equation](https://dealii.org/developer/doxygen/deal.II/code_gallery_Heat_Eqn_Parallel.html),
+[Parallel implementation of heat equation](/developer/doxygen/deal.II/code_gallery_Heat_Eqn_Parallel.html),
 a transient heat equation solver with adaptive mesh refinement and a parallel solver;
-[L-BFGS phasefield solver](https://dealii.org/developer/doxygen/deal.II/code_gallery_L_BFGS_phasefield_solver.html),
+[L-BFGS phasefield solver](/developer/doxygen/deal.II/code_gallery_L_BFGS_phasefield_solver.html),
 a limited-memory BFGS monolithic solver for phase-field crack simulations;
-[An agglomeration-based solver for the Poisson problem](https://dealii.org/developer/doxygen/deal.II/code_gallery_agglomeration_poisson.html),
+[An agglomeration-based solver for the Poisson problem](/developer/doxygen/deal.II/code_gallery_agglomeration_poisson.html),
 a discontinuous Galerkin solver for the Poisson problem on general polytopal meshes generated
 through mesh agglomeration;
-[An ALE approach for large-deformation thermoplasticity](https://dealii.org/developer/doxygen/deal.II/code_gallery_ALE_Finite_Strain_Plasticity.html),
+[An ALE approach for large-deformation thermoplasticity](/developer/doxygen/deal.II/code_gallery_ALE_Finite_Strain_Plasticity.html),
 an implementation of a large-deformation arbitrary Lagrangian-Eulerian finite-strain thermoplasticity solver;
-[Parallel flow routing](https://dealii.org/developer/doxygen/deal.II/code_gallery_parallel_flow_routing.html),
+[Parallel flow routing](/developer/doxygen/deal.II/code_gallery_parallel_flow_routing.html),
 a parallel solver for determining how much water is available at every point of a landscape;
-[Parallel Vibroacoustic Solver](https://dealii.org/developer/doxygen/deal.II/code_gallery_Parallel_Vibro_Acoustic_Solver.html),
+[Parallel Vibroacoustic Solver](/developer/doxygen/deal.II/code_gallery_Parallel_Vibro_Acoustic_Solver.html),
 a parallel frequency-domain vibroacoustic solver calculating the sound transmission loss of a concrete wall;
-and [Multilevel Monte Carlo for random Darcy flow](https://dealii.org/developer/doxygen/deal.II/code_gallery_MLMC_random_darcy_flow.html),
+and [Multilevel Monte Carlo for random Darcy flow](/developer/doxygen/deal.II/code_gallery_MLMC_random_darcy_flow.html),
 an implementation of a multilevel Monte Carlo method for random Darcy flow.
 
 2025/10/14: We wrote an editorial in SIAM News about mathematical software:
@@ -38,12 +38,12 @@ an implementation of a multilevel Monte Carlo method for random Darcy flow.
 "Collapse of microbubbles over an elastoplastic wall"](../community/best_paper_award.md).
 
 2025/07/22: **Version 9.7.0 released**:
-deal.II version 9.7.0 was released today. A full list of changes can be found [here](http://dealii.org/developer/doxygen/deal.II/changes_between_9_6_0_and_9_7_0.html) and a long description of changes is in the manuscript [here](https://dealii.org/deal97-preprint.pdf). Download links are on the [download](../current_release/download.md) page, or the [release page on github](https://github.com/dealii/dealii/releases).
+deal.II version 9.7.0 was released today. A full list of changes can be found [here](/developer/doxygen/deal.II/changes_between_9_6_0_and_9_7_0.html) and a long description of changes is in the manuscript [here](/deal97-preprint.pdf). Download links are on the [download](../current_release/download.md) page, or the [release page on github](https://github.com/dealii/dealii/releases).
 
-2025/05/31: The [step-97 tutorial program](https://dealii.org/developer/doxygen/deal.II/step_97.html), written
+2025/05/31: The [step-97 tutorial program](/developer/doxygen/deal.II/step_97.html), written
 by Siarhei Uzunbajakau, illustrates how to solve curl-curl problems.
 
-2025/05/07: The new [step-93 tutorial program](https://dealii.org/developer/doxygen/deal.II/step_93.html), written
+2025/05/07: The new [step-93 tutorial program](/developer/doxygen/deal.II/step_93.html), written
 by Sam Scheuerman, demonstrates the use of degrees of freedom not associated with mesh nodes
 in an optimization problem.
 
@@ -60,16 +60,16 @@ advanced models than they could possibly otherwise." See
 <a href="https://www.youtube.com/watch?v=Dv2MOoNn7Z0">here</a> for the prize lecture.
 
 2024/08/11: **Version 9.6.0 released**:
-deal.II version 9.6.0 was released today. A full list of changes can be found [here](http://dealii.org/developer/doxygen/deal.II/changes_between_9_5_2_and_9_6_0.html) and a long description of changes is in the manuscript [here](https://dealii.org/deal96-preprint.pdf). Download links are on the [download](../current_release/download.md) page, or the [release page on github](https://github.com/dealii/dealii/releases).
+deal.II version 9.6.0 was released today. A full list of changes can be found [here](/developer/doxygen/deal.II/changes_between_9_5_2_and_9_6_0.html) and a long description of changes is in the manuscript [here](/deal96-preprint.pdf). Download links are on the [download](../current_release/download.md) page, or the [release page on github](https://github.com/dealii/dealii/releases).
 
 2024/04/17: **11th deal.II users and developers workshop**:
-The 11th deal.II Users and Developers Workshop will take place at Colorado State University, Colorado, USA, August 12-16, 2024. For more information, see [here](https://dealii.org/workshop-2024).
+The 11th deal.II Users and Developers Workshop will take place at Colorado State University, Colorado, USA, August 12-16, 2024. For more information, see [here](/workshop-2024/).
 
 2024/04/12: **Short course in Chennai, India**:
 Wolfgang Bangerth taught [a short course on the "Finite Element Method in Scientific Computing"](https://civil.iitm.ac.in/pcoe/smge/term-course-2024.php) in Chennai, India, April 29 – May 03, 2024.
 
 2023/07/07: **Version 9.5.0 released**:
-deal.II version 9.5.0 was released today. A full list of changes can be found [here](http://dealii.org/developer/doxygen/deal.II/changes_between_9_4_0_and_9_5_0.html) and a long description of changes is in the manuscript [here](https://dealii.org/deal95-preprint.pdf). Download links are on the [download](../current_release/download.md) page, or the [release page on github](https://github.com/dealii/dealii/releases).
+deal.II version 9.5.0 was released today. A full list of changes can be found [here](/developer/doxygen/deal.II/changes_between_9_4_0_and_9_5_0.html) and a long description of changes is in the manuscript [here](/deal95-preprint.pdf). Download links are on the [download](../current_release/download.md) page, or the [release page on github](https://github.com/dealii/dealii/releases).
 
 2023/05/23: 10th deal.II users and developers workshop
     The 10th deal.II Users and Developers Workshop will take place at Leibniz University Hannover, Germany, September 11-15, 2023. For more information, see here. 

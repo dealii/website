@@ -27,7 +27,7 @@ As a general rule:
 
 <div class="grid" markdown>
 
-[:octicons-image-16: Codes](https://dealii.org/developer/doxygen/deal.II/CodeGallery.html){ .md-button .md-button--primary .center }<br>
+[:octicons-image-16: Codes](/developer/doxygen/deal.II/CodeGallery.html){ .md-button .md-button--primary .center }<br>
 See the list of programs that are part of the code gallery. 
 { .card }
 

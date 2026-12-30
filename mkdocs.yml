@@ -85,7 +85,7 @@ theme:
       scheme: default
       primary: blue grey
 extra:
-  homepage: https://www.dealii.org
+  homepage: /
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/dealii/dealii
