@@ -102,24 +102,6 @@ def build_site(cfg: Config, log_path: Path | None = None) -> Path:
         raise
 
 
-def _update_large_assets(cfg: Config) -> bool:
-    """Update docs/large_assets (either as git submodule or standalone checkout)."""
-    la_path = cfg.path("large_assets", "path")
-    if not la_path.exists() or not any(la_path.iterdir()):
-        if la_path == (cfg.root_dir / "docs" / "large_assets").resolve():
-            print("-- initializing docs/large_assets submodule")
-            subprocess.run(
-                ["git", "submodule", "update", "--init", "--recursive", "docs/large_assets"],
-                cwd=str(cfg.root_dir),
-                check=True,
-            )
-            return True
-    if (la_path / ".git").exists() or not la_path.exists():
-        changed, _ = update_repo(cfg["large_assets"]["repo"], cfg["large_assets"]["branch"], la_path)
-        return changed
-    return False
-
-
 def update_all(cfg: Config, force: bool = False) -> int:
     """
     Run a locked end-to-end update: documentation first (when enabled),
@@ -148,9 +130,15 @@ def update_all(cfg: Config, force: bool = False) -> int:
                 site_changed, _ = update_repo("", cfg["site"]["branch"], cfg.root_dir)
                 changed = changed or site_changed
 
-            if _update_large_assets(cfg):
-                print("-- rebuild triggered by large_assets")
-                changed = True
+            if cfg["large_assets"]["enabled"]:
+                la_changed, _ = update_repo(
+                    cfg["large_assets"]["repo"],
+                    cfg["large_assets"]["branch"],
+                    cfg.path("large_assets", "path"),
+                )
+                if la_changed:
+                    print("-- rebuild triggered by large_assets")
+                    changed = True
 
             if cfg["publications"]["enabled"]:
                 pub_changed, _ = update_repo(
@@ -171,6 +159,8 @@ def update_all(cfg: Config, force: bool = False) -> int:
                 f"releases={release_tags_fingerprint(cfg)}",
                 f"mathjax={(cfg.path('documentation', 'mathjax_dir') / 'MathJax.js').is_file()}",
                 f"pub_enabled={cfg['publications']['enabled']}",
+                f"large_assets_enabled={cfg['large_assets']['enabled']}",
+                f"fallback_url={cfg['site']['fallback_url']}",
             ]).encode()).hexdigest()
 
             prev_digest = state_file.read_text(encoding="utf-8").strip() if state_file.is_file() else ""

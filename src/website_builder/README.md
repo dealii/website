@@ -12,7 +12,7 @@ production.
 | `config.py` | Merging `defaults.toml` with an override TOML file, path resolution, validation, `flock` locking, and atomic symlink replacement. |
 | `git_utils.py` | Subprocess wrappers for cloning, querying `HEAD` and tags, and hard-resetting managed checkouts to `origin/<branch>`. |
 | `site.py` | Staged `mkdocs build`, static `/downloads/` tree generation, atomic `site/current` publishing, old-build pruning, and locked `update_all`. |
-| `mkdocs_hook.py` | MkDocs hooks (`on_page_markdown` and `on_post_build`) that inject the publication list and release history and link external trees into each staged build. |
+| `mkdocs_hook.py` | MkDocs hooks (`on_page_markdown` and `on_post_build`) that inject the publication list and release history, link external trees into each staged build, and point links to trees that are not available locally at `site.fallback_url`. |
 | `releases.py` | Release history generated from the `vX.Y.Z` tags of `repos/dealii`, linking each `X.Y` series to its newest directory under `documentation/`. |
 | `publications.py` | Pure-Python BibTeX parser, LaTeX-to-Unicode converter, SVG chart renderer, and HTML/JS generator for `dealii/publication-list`. |
 | `downloads.py` | Recursive static `index.html` generator, file symlinker, and directory-tree fingerprinter for `/downloads/`. |
@@ -48,6 +48,13 @@ process exits with status 0 without modifying any state.
 and links existing directories under `repos/large_assets`, `documentation/`,
 and `mathjax/`.
 
+Root-relative links (`href` and `src`) whose first path segment belongs to an
+optional tree that the build does not provide are rewritten in the finished
+page HTML to the same path on `site.fallback_url`. `external_trees` in
+`mkdocs_hook.py` decides what is provided, by presence rather than by
+component flag, so a documentation version that is missing locally also falls
+back. A build that provides every tree is left untouched.
+
 `website update` runs documentation first when `documentation.enabled` is
 true: it ensures MathJax 2.7.9 is installed, updates `repos/dealii` and
 `repos/code-gallery`, builds the highest strict `vX.Y.Z` tag once via a
@@ -56,8 +63,8 @@ detached git worktree if `documentation/X.Y.Z` is missing (updating
 checked-out revisions differ from those recorded in
 `cache/developer-docs.revision` after the last successful build, so a failed
 build is retried on the next run. Any exception in the documentation step is logged and
-recorded, but `update_all` still proceeds to pull `large_assets`,
-`publication-list`, and (when configured) `website`, rebuilding `site/current`
+recorded, but `update_all` still proceeds to pull `large_assets` and
+`publication-list` (when enabled) and `website` (when configured), rebuilding `site/current`
 if any input or state fingerprint changed. It returns exit code 1 at the end
 so systemd logs the documentation failure without freezing static site
 updates.

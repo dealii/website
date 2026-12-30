@@ -19,7 +19,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import subprocess
 from pathlib import Path
 
 from .config import Config, format_config_summary, load_config, validate_config
@@ -57,23 +56,26 @@ def _write_toml(path: Path, sections: dict[str, dict[str, object]]) -> None:
 def _cmd_setup(cfg: Config, args: argparse.Namespace) -> int:
     """
     Write website.toml from interactive prompts or CLI flags, then clone
-    large_assets and any enabled repositories and download MathJax when
+    the enabled repositories and download MathJax when
     documentation is enabled.
     """
     target = cfg.config_file or (cfg.root_dir / "website.toml")
     s, p, d, doc = cfg["site"], cfg["publications"], cfg["downloads"], cfg["documentation"]
+    la = cfg["large_assets"]
 
     if args.non_interactive:
         host = args.host or s["host"]
         auto_pull = s["auto_pull_website"] if args.auto_pull is None else args.auto_pull
+        la_en = la["enabled"] if args.large_assets is None else args.large_assets
         pub_en = p["enabled"] if args.publications is None else args.publications
         tb_dir = str(d["tarballs_dir"]) if args.tarballs_dir is None else args.tarballs_dir
         dl_en = d["enabled"] if args.tarballs_dir is None else bool(args.tarballs_dir)
         doc_en = doc["enabled"] if args.documentation is None else args.documentation
     else:
-        print("deal.II website setup\n---------------------\nStatic website (mkdocs + large_assets) is always enabled.")
+        print("deal.II website setup\n---------------------\nThe static website (mkdocs) is always built; links into components that are\nnot enabled point at the public website.")
         host = _ask_str("Public hostname (for Apache config)", s["host"])
         auto_pull = _ask_bool("Auto git-pull the website repo during `update` (server)?", s["auto_pull_website"])
+        la_en = _ask_bool("Enable large assets (clones dealii/website-large_assets, about 1 GB)?", la["enabled"])
         pub_en = _ask_bool("Enable publication list (clones dealii/publication-list)?", p["enabled"])
         dl_en = _ask_bool("Enable static /downloads/ mirror index for a local tarballs dir?", d["enabled"])
         tb_dir = _ask_str("Path to tarballs directory", str(d["tarballs_dir"])) if dl_en else ""
@@ -81,6 +83,7 @@ def _cmd_setup(cfg: Config, args: argparse.Namespace) -> int:
 
     _write_toml(target, {
         "site": {"host": host, "auto_pull_website": auto_pull},
+        "large_assets": {"enabled": la_en},
         "publications": {"enabled": pub_en},
         "downloads": {"enabled": dl_en, "tarballs_dir": tb_dir},
         "documentation": {"enabled": doc_en},
@@ -88,10 +91,8 @@ def _cmd_setup(cfg: Config, args: argparse.Namespace) -> int:
     print(f"-- wrote {target}")
 
     new_cfg = load_config(target, root_dir=cfg.root_dir)
-    la_dir = new_cfg.path("large_assets", "path")
-    if not la_dir.exists() or not any(la_dir.iterdir()):
-        print("-- initializing docs/large_assets submodule")
-        subprocess.run(["git", "submodule", "update", "--init", "--recursive", "docs/large_assets"], cwd=str(new_cfg.root_dir), check=True)
+    if new_cfg["large_assets"]["enabled"]:
+        ensure_repo(new_cfg["large_assets"]["repo"], new_cfg["large_assets"]["branch"], new_cfg.path("large_assets", "path"))
     if new_cfg["publications"]["enabled"]:
         ensure_repo(new_cfg["publications"]["repo"], new_cfg["publications"]["branch"], new_cfg.path("publications", "path"))
     if new_cfg["documentation"]["enabled"]:
@@ -118,6 +119,7 @@ def main(argv: list[str] | None = None) -> int:
     p_setup.add_argument("--non-interactive", action="store_true")
     p_setup.add_argument("--host", default=None)
     p_setup.add_argument("--auto-pull", action=argparse.BooleanOptionalAction, default=None)
+    p_setup.add_argument("--large-assets", action=argparse.BooleanOptionalAction, default=None)
     p_setup.add_argument("--publications", action=argparse.BooleanOptionalAction, default=None)
     p_setup.add_argument("--tarballs-dir", default=None)
     p_setup.add_argument("--documentation", action=argparse.BooleanOptionalAction, default=None)

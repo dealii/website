@@ -144,6 +144,8 @@ def validate_config(cfg: Config) -> list[str]:
             issues.append("ERROR: downloads.enabled = true but downloads.tarballs_dir is empty")
         elif not tb.is_dir():
             issues.append(f"WARNING: downloads.tarballs_dir does not exist: {tb}")
+    if cfg["large_assets"]["enabled"] and not cfg.path("large_assets", "path").is_dir():
+        issues.append(f"WARNING: large_assets.path missing: {cfg.path('large_assets', 'path')} (run `make setup`)")
     if cfg["publications"]["enabled"] and not cfg.path("publications", "path").is_dir():
         issues.append(f"WARNING: publications.path missing: {cfg.path('publications', 'path')} (run `make setup`)")
     if cfg["documentation"]["enabled"]:

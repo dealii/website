@@ -61,10 +61,15 @@ bin/website check
 
 ## Optional components
 
-- **Large assets** (`docs/large_assets`): git submodule from
-  `dealii/website-large_assets`, initialized automatically by `make setup`.
-  Release papers, workshop directories, `reports`, `images`, and `logo` are
-  auto-discovered and symlinked at the site root.
+Every component below is off by default. Root-relative links into a tree
+that a build does not provide (`/large_assets/`, `/developer/`, `/downloads/`,
+...) are pointed at `site.fallback_url` (`https://www.dealii.org`) instead, so
+a minimal local build has no dead links.
+
+- **Large assets** (`[large_assets]`): clones `dealii/website-large_assets`
+  (about 1 GB) into `repos/large_assets` and keeps it updated. Symlinked at
+  `/large_assets/`, with release papers, workshop directories, `reports`,
+  `images`, and `logo` auto-discovered and symlinked at the site root.
 - **Publication list** (`[publications]`): clones `dealii/publication-list`
   into `repos/publication-list` and generates the publications page (static SVG
   bar chart + interactive client-side search and expandable BibTeX/abstracts)

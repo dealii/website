@@ -32,6 +32,11 @@ output_dir = "site"
 # Number of build directories to keep, counting the one `current` points to.
 keep_builds = 2
 
+# Public website that root-relative links are pointed at when the tree they
+# refer to (large assets, documentation, downloads) is not available in this
+# build. Leave empty to keep such links unchanged.
+fallback_url = "https://www.dealii.org"
+
 # Whether `update` should fetch the website repository itself and hard-reset
 # it to the tracked branch, discarding local changes.
 # Keep false for local development; set to true on a production server timer.
@@ -44,10 +49,14 @@ branch = "main"
 build_log = "site/website-build.log"
 
 [large_assets]
-# Path to the website-large_assets checkout (by default the git submodule).
-path = "docs/large_assets"
+# Whether to clone dealii/website-large_assets (about 1 GB) and serve it
+# locally. When false, links to large assets point at site.fallback_url.
+enabled = false
 
-# Upstream repository URL used if the submodule needs to be initialized.
+# Local checkout path for dealii/website-large_assets (symlinked at /large_assets/).
+path = "repos/large_assets"
+
+# Upstream repository URL the checkout is cloned from.
 repo = "https://github.com/dealii/website-large_assets.git"
 
 # Branch to track when updating large_assets.

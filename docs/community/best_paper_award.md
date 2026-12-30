@@ -31,9 +31,9 @@ the slab and the strength of the plate interface. Very well deserved:
 > [[DOI: 10.1029/2024GC011895]](https://doi.org/10.1029/2024GC011895)
 > [[URL]](https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2024GC011895)
 >
-> ![Model results for the Cascadia subduction zone](../large_assets/best-paper-award/2025/cascadia_results_crop.jpg){ width="700" }
+> ![Model results for the Cascadia subduction zone](/large_assets/best-paper-award/2025/cascadia_results_crop.jpg){ width="700" }
 >
-> ![Model setup for the Cascadia subduction zone](../large_assets/best-paper-award/2025/cascadia_setup.jpg){ width="600" }
+> ![Model setup for the Cascadia subduction zone](/large_assets/best-paper-award/2025/cascadia_setup.jpg){ width="600" }
 
 2024
 ----
@@ -49,7 +49,7 @@ The best deal.II-based paper from 2024 is the following:
 > [[DOI: 10.1017/jfm.2024.925]](https://doi.org/10.1017/jfm.2024.925)
 > [[URL]](https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/collapse-of-microbubbles-over-an-elastoplastic-wall/7AB540E0C8E4098DFD5F133163E6AE59)
 >
-> ![An image from the publication](../large_assets/best-paper-award/2024/collapse_near_wall.png){ width="600" }
+> ![An image from the publication](/large_assets/best-paper-award/2024/collapse_near_wall.png){ width="600" }
 
 2023
 ----
@@ -66,7 +66,7 @@ The best deal.II-based paper from 2023 is the following:
 > [[URL]](https://www.sciencedirect.com/science/article/pii/S0045782523001068)
 > [[Preprint]](https://arxiv.org/abs/2207.12460)
 >
-> ![An image from the publication](../large_assets/best-paper-award/2023/figure_res_baseline_active_tension.png)
+> ![An image from the publication](/large_assets/best-paper-award/2023/figure_res_baseline_active_tension.png)
 
 
 We also recognize the following runner-up paper:
@@ -80,4 +80,4 @@ We also recognize the following runner-up paper:
 > [[DOI: 10.1007/s10237-023-01717-2]](http://doi.org/10.1007/s10237-023-01717-2)
 > [[URL]](https://link.springer.com/article/10.1007/s10237-023-01717-2)
 >
-> ![An image from the publication](../large_assets/best-paper-award/2023/comparison.png)
+> ![An image from the publication](/large_assets/best-paper-award/2023/comparison.png)
