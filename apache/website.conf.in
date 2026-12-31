@@ -1,0 +1,66 @@
+# -----------------------------------------------------------------------------
+#
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
+# Copyright (C) 2012 - 2023 by the deal.II authors
+#
+# This file is part of the deal.II library.
+#
+# Detailed license information governing the source code and contributions
+# can be found in LICENSE.md and CONTRIBUTING.md at the top level directory.
+#
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+#
+# Apache virtual host configuration for the deal.II website.
+#
+# Rendered into bin/website.conf by `make` (or `make HOST=<name>`).
+# Needs modules: rewrite, deflate, filter, headers.
+#
+#   cp bin/website.conf /etc/apache2/sites-available/
+#   a2enmod rewrite deflate filter headers
+#   a2ensite website
+#   systemctl reload apache2
+#
+# -----------------------------------------------------------------------------
+
+<VirtualHost *:3000>
+  # Include scheme so redirects to directories keep https:
+  ServerName https://@HOST@
+
+  ErrorLog /var/log/apache2/@HOST@-error.log
+  CustomLog /var/log/apache2/@HOST@-access.log combined
+
+  DocumentRoot @DIRECTORY@/site/current
+
+  # Support historic HTML file locations by redirecting to their current paths:
+  RewriteEngine on
+  RewriteRule "^/authors\.html$" "/community/team/" [R=301,L]
+  RewriteRule "^/download\.html$" "/current_release/download/" [R=301,L]
+  RewriteRule "^/downloads\.html$" "/current_release/download/" [R=301,L]
+  RewriteRule "^/publications\.html$" "/community/publications/" [R=301,L]
+  RewriteRule "^/code-gallery\.html$" "/gallery_applications/code_gallery/" [R=301,L]
+
+  # The MathJax tree is a pinned release and never changes in place:
+  <Location "/mathjax/">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </Location>
+</VirtualHost>
+
+<Directory "@DIRECTORY@/site">
+  # Everything is served through site/current. Apache matches <Directory> on
+  # the path it walks from the DocumentRoot and does not resolve symlinks, so
+  # this one block also covers the symlinked large_assets, documentation,
+  # MathJax, and download trees; they need no blocks of their own.
+  AllowOverride None
+  Options FollowSymLinks
+  Require all granted
+
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # Compress text only; tarballs, PDFs, and images are already compressed.
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+  AddOutputFilterByType DEFLATE text/javascript application/javascript
+  AddOutputFilterByType DEFLATE application/json application/xml image/svg+xml
+</Directory>

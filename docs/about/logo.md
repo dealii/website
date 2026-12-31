@@ -10,7 +10,7 @@ dedicated to the public domain under
 of the name, Space Grotesk, is licensed under the
 [SIL Open Font License 1.1](https://openfontlicense.org/).
 
-[:octicons-download-16: Download all variants (ZIP)](../large_assets/logo/deal.II-logo-all.zip){ .md-button .md-button--primary }
+[:octicons-download-16: Download all variants (ZIP)](/large_assets/logo/deal.II-logo-all.zip){ .md-button .md-button--primary }
 
 All files are also available at stable addresses under
 `https://www.dealii.org/logo/`, for example
@@ -25,9 +25,9 @@ All files are also available at stable addresses under
 
 Use this version on white or light backgrounds: documents, slides, posters.
 
-[SVG](../large_assets/logo/deal.II-logo.svg) ·
-[PDF](../large_assets/logo/deal.II-logo.pdf) ·
-[PNG (3200 px)](../large_assets/logo/deal.II-logo.png)
+[SVG](/large_assets/logo/deal.II-logo.svg) ·
+[PDF](/large_assets/logo/deal.II-logo.pdf) ·
+[PNG (3200 px)](/large_assets/logo/deal.II-logo.png)
 
 
 ## Logo for dark backgrounds
@@ -38,9 +38,9 @@ Use this version on white or light backgrounds: documents, slides, posters.
 
 The name is white; the symbol is unchanged.
 
-[SVG](../large_assets/logo/deal.II-logo-dark.svg) ·
-[PDF](../large_assets/logo/deal.II-logo-dark.pdf) ·
-[PNG (3200 px)](../large_assets/logo/deal.II-logo-dark.png)
+[SVG](/large_assets/logo/deal.II-logo-dark.svg) ·
+[PDF](/large_assets/logo/deal.II-logo-dark.pdf) ·
+[PNG (3200 px)](/large_assets/logo/deal.II-logo-dark.png)
 
 
 ## Symbol only
@@ -52,9 +52,9 @@ The name is white; the symbol is unchanged.
 For small spaces and square formats (avatars, icons), and wherever the name
 "deal.II" already appears next to it.
 
-[SVG](../large_assets/logo/deal.II-logo-mark.svg) ·
-[PDF](../large_assets/logo/deal.II-logo-mark.pdf) ·
-[PNG (2048 px)](../large_assets/logo/deal.II-logo-mark.png)
+[SVG](/large_assets/logo/deal.II-logo-mark.svg) ·
+[PDF](/large_assets/logo/deal.II-logo-mark.pdf) ·
+[PNG (2048 px)](/large_assets/logo/deal.II-logo-mark.png)
 
 
 ## Typeface

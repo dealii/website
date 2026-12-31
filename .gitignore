@@ -1,2 +1,14 @@
-site
-__pycache__
+.venv/
+bin/
+cache/
+documentation/
+mathjax/
+repos/
+site/
+tools/
+website.toml
+__pycache__/
+*.pyc
+*.egg-info/
+.locks/
+docs/output.html

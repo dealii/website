@@ -29,7 +29,7 @@ page](publications-details.md).
         Journal of Numerical Mathematics, 2026.
         <br>
         <a href="https://doi.org/10.1515/jnma-2026-0118">DOI: 10.1515/jnma-2026-0118</a>;
-        <a href="https://dealii.org/deal98-preprint.pdf" target="_top">preprint</a>
+        <a href="/deal98-preprint.pdf" target="_top">preprint</a>
         <!-- <a href="https://github.com/dealii/publication-list/blob/c87698085be9d9b3553dc347ab2056f6ac9de519/publications-2024.bib#L17-L30">bibtex</a> -->
         <br>
 ```
@@ -68,7 +68,7 @@ page](publications-details.md).
         Journal of Numerical Mathematics, vol. 33, no. 4, pages 403-415, 2025.
         <br>
         <a href="https://doi.org/10.1515/jnma-2025-0115">DOI: 10.1515/jnma-2025-0115</a>;
-        <a href="https://dealii.org/deal97-preprint.pdf" target="_top">preprint</a>;
+        <a href="/deal97-preprint.pdf" target="_top">preprint</a>;
         <!-- <a href="https://github.com/dealii/publication-list/blob/c87698085be9d9b3553dc347ab2056f6ac9de519/publications-2024.bib#L17-L30">bibtex</a> -->
         <br>
 ```
@@ -140,7 +140,7 @@ Older releases are announced in the following articles:
         Journal of Numerical Mathematics, vol. 32, pp. 369-380, 2024.
         <br>
         <a href="https://doi.org/10.1515/jnma-2024-0137">DOI: 10.1515/jnma-2024-0137</a>;
-        <a href="https://dealii.org/deal96-preprint.pdf" target="_top">preprint</a>;
+        <a href="/deal96-preprint.pdf" target="_top">preprint</a>;
         <a href="https://github.com/dealii/publication-list/blob/c87698085be9d9b3553dc347ab2056f6ac9de519/publications-2024.bib#L17-L30">bibtex</a>
 
 -       Daniel Arndt,
@@ -165,7 +165,7 @@ Older releases are announced in the following articles:
         Journal of Numerical Mathematics, vol. 31, no. 3, pages 231-246, 2023.
         <br>
         <a href="https://doi.org/10.1515/jnma-2023-0089">DOI: 10.1515/jnma-2023-0089</a>;
-        <a href="https://dealii.org/deal95-preprint.pdf" target="_top">preprint</a>;
+        <a href="/deal95-preprint.pdf" target="_top">preprint</a>;
         <a
           href="https://github.com/dealii/publication-list/blob/86416a8282a9f582e53495c991ce3406dbabe221/publications-2023.bib#L160-L173">bibtex</a>
 
@@ -191,7 +191,7 @@ Older releases are announced in the following articles:
         <br>
         <a href="https://doi.org/10.1515/jnma-2022-0054">DOI:
           10.1515/jnma-2022-0054</a>;
-        <a href="https://dealii.org/deal94-preprint.pdf" target="_top">preprint</a>;
+        <a href="/deal94-preprint.pdf" target="_top">preprint</a>;
         <a
           href="https://github.com/dealii/publication-list/blob/81e02ae5a80dde05b5a01f07696628ea2b8d3a21/publications-2022.bib#L68-L78">bibtex</a>
 
@@ -207,7 +207,7 @@ Older releases are announced in the following articles:
         <br>
         <a href="https://doi.org/10.1515/jnma-2021-0081">DOI:
           10.1515/jnma-2021-0081</a>;
-        <a href="https://dealii.org/deal93-preprint.pdf" target="_top">preprint</a>;
+        <a href="/deal93-preprint.pdf" target="_top">preprint</a>;
         <a
           href="https://github.com/dealii/publication-list/blob/72c4a8aee1fb46a3fba8cba463d44b0c0bd139c0/publications-2021.bib#L105-L115">bibtex</a>
 
@@ -224,7 +224,7 @@ Older releases are announced in the following articles:
         <br>
         <a href="https://doi.org/10.1515/jnma-2020-0043">DOI:
           10.1515/jnma-2020-0043</a>;
-        <a href="https://dealii.org/deal92-preprint.pdf" target="_top">preprint</a>;
+        <a href="/deal92-preprint.pdf" target="_top">preprint</a>;
         <a
           href="https://github.com/dealii/publication-list/blob/9e4ccb20ab54973ee484b56ae28c6159bdd1c6cd/publications-2020.bib#L538-L553">bibtex</a>
 
@@ -240,7 +240,7 @@ Older releases are announced in the following articles:
         <br>
         <a href="https://doi.org/10.1515/jnma-2019-0064">DOI:
           10.1515/jnma-2019-0064</a>;
-        <a href="https://dealii.org/deal91-preprint.pdf" target="_top">preprint</a>;
+        <a href="/deal91-preprint.pdf" target="_top">preprint</a>;
         <a
           href="https://github.com/dealii/publication-list/blob/7f166e339a7c82342a5acaca575e67c54ca13d1b/publications-2019.bib#L813-L823">bibtex</a>
 
@@ -256,7 +256,7 @@ Older releases are announced in the following articles:
         <br>
         <a href="https://doi.org/10.1515/jnma-2018-0054">DOI:
           10.1515/jnma-2018-0054</a>;
-        <a href="https://dealii.org/deal90-preprint.pdf" target="_top">preprint</a>;
+        <a href="/deal90-preprint.pdf" target="_top">preprint</a>;
         <a
           href="https://github.com/dealii/publication-list/blob/7f166e339a7c82342a5acaca575e67c54ca13d1b/publications-2018.bib#L96-L105">bibtex</a>
 
@@ -270,7 +270,7 @@ Older releases are announced in the following articles:
         <br>
         <a href="https://doi.org/10.1515/jnma-2017-0058">DOI:
           10.1515/jnma-2017-0058</a>;
-        <a href="https://dealii.org/deal85-preprint.pdf" target="_top">preprint</a>
+        <a href="/deal85-preprint.pdf" target="_top">preprint</a>
 
 -       W. Bangerth, D. Davydov, T. Heister, L. Heltai, G. Kanschat, M. Kronbichler, M. Maier, B. Turcksin, D. Wells
         <br>
@@ -282,7 +282,7 @@ Older releases are announced in the following articles:
         <br>
         <a href="http://dx.doi.org/10.1515/jnma-2016-1045" target="_top">DOI:
           10.1515/jnma-2016-1045</a>;
-        <a href="https://dealii.org/deal84-preprint.pdf" target="_top">preprint</a>
+        <a href="/deal84-preprint.pdf" target="_top">preprint</a>
         <br>
 
 -       W. Bangerth, T. Heister, L. Heltai, G. Kanschat, M. Kronbichler, M. Maier, B. Turcksin
@@ -294,7 +294,7 @@ Older releases are announced in the following articles:
         <br>
         <a href="http://dx.doi.org/10.11588/ans.2016.100.23122" target="_top">DOI:
           10.11588/ans.2016.100.23122</a>;
-        <a href="https://dealii.org/deal83-preprint.pdf" target="_top">preprint</a>
+        <a href="/deal83-preprint.pdf" target="_top">preprint</a>
         <br>
  
  -      W. Bangerth, T. Heister, L. Heltai, G. Kanschat, M. Kronbichler, M. Maier, T. D. Young
