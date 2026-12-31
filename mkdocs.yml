@@ -40,7 +40,7 @@ nav:
     - Tutorials: /developer/doxygen/deal.II/Tutorial.html
     - Video lectures: https://www.math.colostate.edu/~bangerth/videos.html
     - Regression tests: https://cdash.dealii.org/index.html
-    - Performance tests: https://cdash.dealii.org/performance.html
+    - Performance tests: https://cdash.dealii.org/performance/index.html
     - dash.II dashboard: https://cdash.dealii.org/
   - Gallery & Applications:
     - gallery_applications/index.md

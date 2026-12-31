@@ -31,12 +31,8 @@ Development
 - status of daily regression testsuite run
 { .card }
 
-[:fontawesome-solid-chart-line: Performance tests](https://cdash.dealii.org/performance.html){ .md-button .md-button--primary .center }<br>
+[:fontawesome-solid-chart-line: Performance tests](https://cdash.dealii.org/performance/index.html){ .md-button .md-button--primary .center }<br>
 - to track regressions in performance over time
-{ .card }
-
-[:fontawesome-solid-check: CDash](https://cdash.dealii.org/index.php?project=deal.II){ .md-button .md-button--primary .center }<br>
-- where test results are reported
 { .card }
 
 </div>
