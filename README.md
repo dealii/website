@@ -1,114 +1,72 @@
 # The deal.II Website
 
-Static website, publication list, downloads mirror index, and Doxygen
-documentation builder for [dealii.org](https://www.dealii.org/).
+This repository contains the source of [dealii.org](https://dealii.org/) and a
+tool, `website`, that builds and updates the website: static pages, the
+publication list, the downloads index, and the Doxygen documentation.
 
-Everything runs directly from a checkout of this repository. Runtime
-directories (`.venv`, `bin`, `repos`, `mathjax`, `tools`, `documentation`, `site`,
-`cache`) are ignored by git.
+## Quick start
 
-## Quick start (local preview)
-
-Needs Python 3.11 or newer (`uv` is used automatically if installed, otherwise
-standard `python3 -m venv`).
-
-Required tools on Debian and Ubuntu (the second line is only needed for the
-documentation builder):
+Python 3.11 or newer is required. On Debian and Ubuntu, install the following
+packages; the second line is only needed to build the documentation:
 
 ```sh
 apt install git make python3 python3-venv \
             cmake ninja-build graphviz perl g++
 ```
 
-Doxygen itself is downloaded as a pinned upstream binary; install the
-`doxygen` package as well if you set `documentation.doxygen_download = false`.
+Then build the website and serve it at <http://127.0.0.1:8000/>:
 
 ```sh
-make setup    # creates .venv, asks which optional components to enable, writes website.toml
-make build    # builds into site/current
-make serve    # serves http://127.0.0.1:8000/ (including historic .html redirects)
-```
-
-For a non-interactive minimal local build (static website only):
-
-```sh
-make
-bin/website setup --non-interactive
+make setup    # asks which components to enable, writes website.toml
 make build
 make serve
 ```
 
 ## Configuration
 
-All settings and their defaults are documented in [`defaults.toml`](defaults.toml).
-Local or server-specific overrides go into `website.toml` (created by
-`make setup`). To inspect the active configuration and check for problems:
+Settings and their defaults are documented in [`defaults.toml`](defaults.toml);
+`website.toml` overrides them. All components below are disabled by default.
+Links into a disabled component, such as `/large_assets/` or `/developer/`,
+point at <https://dealii.org/> instead.
 
-```sh
-make check
-# or:
-bin/website check
-```
+- `[large_assets]`: images, papers, and workshop material from
+  [website-large_assets](https://github.com/dealii/website-large_assets).
+- `[publications]`: the list of publications that use deal.II, generated from
+  [publication-list](https://github.com/dealii/publication-list).
+- `[downloads]`: index pages for a local directory of release tarballs.
+- `[documentation]`: Doxygen documentation of the latest release (`/current/`)
+  and of the development version (`/developer/`), and the release history page.
+  To serve older releases, unpack their documentation into `documentation/X.Y.Z`.
+  Doxygen and MathJax are downloaded unless disabled.
 
-## Subcommands
+## Commands
 
-`bin/website [--config FILE] <command>`:
+`bin/website [--config FILE] COMMAND`, or `make COMMAND`:
 
 | Command | Description |
 |---|---|
-| `check` | Validate configuration and print all effective settings. |
-| `setup` | Interactively (or via `--non-interactive`) configure `website.toml` and bootstrap repos/MathJax/Doxygen. |
-| `build` | Build the static site from current local files without pulling git repos or running Doxygen; atomically swaps `site/current`. |
-| `update` | Pull configured repos, update MathJax and Doxygen / latest `vX.Y.Z` release docs (if missing) / `developer` docs (if enabled, fault-isolated), and rebuild `site/current` if anything changed. |
-| `serve` | Serve `site/current` locally (with the historic `.html` redirects). |
+| `setup` | Write `website.toml` and fetch what the enabled components need. See `bin/website setup --help` for non-interactive use. |
+| `check` | Print all settings and report problems. |
+| `build` | Build the website from local files. |
+| `update` | Update all repositories and the documentation, and rebuild the website if anything changed. |
+| `serve` | Serve the website locally. |
 
-## Optional components
+Each build goes into a new directory, and the symlink `site/current` is switched
+to it at the end. The development documentation works the same way. If building
+the documentation fails, `update` still updates the website, exits with status 1,
+and tries again on its next run.
 
-Every component below is off by default. Root-relative links into a tree
-that a build does not provide (`/large_assets/`, `/developer/`, `/downloads/`,
-...) are pointed at `site.fallback_url` (`https://www.dealii.org`) instead, so
-a minimal local build has no dead links.
+## Deployment
 
-- **Large assets** (`[large_assets]`): clones `dealii/website-large_assets`
-  (about 1 GB) into `repos/large_assets` and keeps it updated. Symlinked at
-  `/large_assets/`, with release papers, workshop directories, `reports`,
-  `images`, and `logo` auto-discovered and symlinked at the site root.
-- **Publication list** (`[publications]`): clones `dealii/publication-list`
-  into `repos/publication-list` and generates the publications page (static SVG
-  bar chart + interactive client-side search and expandable BibTeX/abstracts)
-  directly in Python, cached by git commit.
-- **Downloads mirror** (`[downloads]`): points at an existing tarballs
-  directory (including subdirectories) and generates static `index.html` pages
-  and file symlinks under `/downloads/`.
-- **Documentation** (`[documentation]`): manages a pinned local copy of
-  MathJax 2.7.9 at `/mathjax/` (`mathjax_download`) and a pinned Doxygen
-  binary in `tools/doxygen` (`doxygen_download`), clones `dealii` and
-  `code-gallery`,
-  auto-detects the latest `vX.Y.Z` release tag and builds it once if its
-  directory is missing (linking `current` to it), and updates `developer`
-  atomically. Any pre-existing `X.Y.Z` directories unpacked under
-  `documentation/` are auto-discovered and left untouched. The release
-  history page is generated from the `vX.Y.Z` tags of the `dealii` checkout
-  and links each `X.Y` series to its newest `documentation/X.Y.*` directory.
-
-## Production deployment (Apache + systemd)
-
-`make` (or `make templates`) renders `bin/website.conf` and
-`bin/website-update.{service,timer}` for the current directory, its owner,
-and the configured `site.host`.
-
-Apache (needs `rewrite`, `deflate`, `filter`, `headers`):
+`make` renders the Apache and systemd configuration for this directory, its
+owner, and `site.host` into `bin/`. Install it with:
 
 ```sh
 cp bin/website.conf /etc/apache2/sites-available/
 a2enmod rewrite deflate filter headers
 a2ensite website
-systemctl reload apache2
-```
+systemctl restart apache2
 
-systemd timer (copy rather than symlink):
-
-```sh
 cp bin/website-update.service bin/website-update.timer /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable --now website-update.timer

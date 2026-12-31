@@ -1,0 +1,60 @@
+{# Bar chart: the plot area is 606 x 284 at (54, 24) in a 680 x 360 image. #}
+{% set largest = counts | map(attribute=1) | max %}
+{% set step = 50 if largest > 100 else 20 if largest > 40 else 10 %}
+{% set top = (largest / step) | round(0, "ceil") * step %}
+{% set slot = 606 / counts | length %}
+{% set width = [4, 0.72 * slot] | max %}
+<div class="pub-chart">
+<svg viewBox="0 0 680 360" role="img" aria-label="Known deal.II publications per year" xmlns="http://www.w3.org/2000/svg">
+{% for tick in range(6) %}
+{% set y = 308 - 284 * tick / 5 %}
+<line class="grid" x1="54" y1="{{ "%.1f" % y }}" x2="660" y2="{{ "%.1f" % y }}"/>
+<text x="46" y="{{ "%.1f" % (y + 4) }}" text-anchor="end">{{ (top * tick / 5) | round | int }}</text>
+{% endfor %}
+<path class="axes" d="M54 24V308H660"/>
+{% for year, count in counts %}
+{% set height = 284 * count / top %}
+<rect{% if loop.revindex <= incomplete_years %} class="incomplete"{% endif %} x="{{ "%.1f" % (54 + loop.index0 * slot + (slot - width) / 2) }}" y="{{ "%.1f" % (308 - height) }}" width="{{ "%.1f" % width }}" height="{{ "%.1f" % height }}"><title>{{ year }}: {{ count }} publications</title></rect>
+{% if loop.index0 % 2 == 0 or loop.last or loop.length <= 16 %}
+<text x="{{ "%.1f" % (54 + (loop.index0 + 0.5) * slot) }}" y="324" text-anchor="middle">{{ year }}</text>
+{% endif %}
+{% endfor %}
+<text x="357" y="350" text-anchor="middle">Year</text>
+</svg>
+<p>Known publications using deal.II. Total: <b>{{ counts | sum(attribute=1) }}</b>.{% if incomplete_years %} (Gray bars: incomplete data.){% endif %}</p>
+</div>
+<div class="pub-search">
+<label for="qs_field"><b>Search:</b></label>
+<input id="qs_field" type="search" placeholder="Filter by author, title, journal, year, BibTeX key...">
+<button id="pub_reset" type="button">Reset</button>
+<span id="pub_stat"></span>
+</div>
+<div class="pub-years"><b>Jump to year:</b>
+{% for year, count in counts | reverse if count %}
+<a href="#year-{{ year }}">{{ year }}</a>
+{% endfor %}
+</div>
+<table id="qs_table"><tbody>
+{% for year, group in entries | groupby("year") | reverse %}
+<tr id="year-{{ year or "Other" }}" class="pub-year" data-year="{{ year }}"><td><h3>{{ year or "Other" }} ({{ group | length }})</h3></td></tr>
+{% for entry in group %}
+<tr id="{{ entry.key }}" class="pub-entry" data-year="{{ year }}"><td>
+<div>{{ entry.authors | safe }}</div>
+<div><b>{{ entry.title | safe }}</b></div>
+<div>{{ entry.venue | safe }}</div>
+<div class="pub-links">
+{% for label in entry.details %}
+[<a href="#" data-toggle="{{ label }}-{{ entry.key }}">{{ label }}</a>]
+{% endfor %}
+{% for label, url in entry.links.items() %}
+[<a href="{{ url }}" target="_blank" rel="noopener">{{ label }}</a>]
+{% endfor %}
+</div>
+</td></tr>
+{% for label, content in entry.details.items() %}
+<tr id="{{ label }}-{{ entry.key }}" class="pub-detail" hidden><td><b>{{ label }}:</b> {{ content | safe }}</td></tr>
+{% endfor %}
+{% endfor %}
+{% endfor %}
+</tbody></table>
+<script src="/javascripts/publications.js"></script>

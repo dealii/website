@@ -10,169 +10,126 @@
 #
 # -----------------------------------------------------------------------------
 
-"""Static site building, atomic publishing, and scheduled update orchestration."""
+"""Website builds and the scheduled update."""
 
 from __future__ import annotations
 
 import datetime
-import hashlib
+import fcntl
 import os
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
-from .config import Config, atomic_symlink, file_lock
+from .config import ROOT, Config
 from .docs import update_documentation
-from .downloads import fingerprint_tarballs, generate_downloads_tree
-from .git_utils import git_head, update_repo
-from .releases import release_tags_fingerprint
+from .downloads import list_tarballs
+from .releases import list_releases
+from .utils import atomic_symlink, git_head, update_repo
 
 
-def _prune_old_builds(output_dir: Path, keep_builds: int, active_dir: Path) -> None:
+def external_trees(cfg: Config) -> dict[str, Path]:
     """
-    Remove stale build-* directories in output_dir while retaining
-    active_dir and up to keep_builds newest directories.
+    Map the top-level names under which this build links documentation, MathJax,
+    and large assets to the directories and files that provide them.
     """
-    builds = sorted(
-        (p for p in output_dir.iterdir() if p.is_dir() and p.name.startswith("build-")),
-        key=lambda p: p.name,
-        reverse=True,
-    )
-    kept = 0
-    for b in builds:
-        if b.resolve() == active_dir.resolve() or kept < keep_builds:
-            kept += 1
-        else:
-            shutil.rmtree(b, ignore_errors=True)
+    trees = {}
+    for path in cfg.path("documentation", "output_dir").glob("[!.]*"):
+        if path.is_dir():
+            trees[path.name] = path
+
+    mathjax = cfg.path("documentation", "mathjax_dir")
+    if mathjax.is_dir():
+        trees["mathjax"] = mathjax
+
+    assets = cfg.path("large_assets", "path")
+    if cfg["large_assets"]["enabled"] and assets.is_dir():
+        trees["large_assets"] = assets
+        for pattern in ("release-papers/*.pdf", "workshops/workshop-*", "reports", "images", "logo"):
+            trees |= {path.name: path for path in assets.glob(pattern)}
+    return trees
 
 
-def build_site(cfg: Config, log_path: Path | None = None) -> Path:
+def build_site(cfg: Config, log: Path | None = None) -> None:
     """
-    Render the website into a fresh timestamped staging directory using
-    MkDocs, populate the static /downloads/ tree when enabled, and atomically
-    switch site/current to the new build. On failure, the incomplete staging
-    directory is removed.
+    Build the website into a new directory and switch site/current to it.
+    The MkDocs output is also written to log if given.
     """
-    out_dir = cfg.path("site", "output_dir")
-    out_dir.mkdir(parents=True, exist_ok=True)
-    ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%S-%f")
-    staging_dir = out_dir / f"build-{ts}"
-
-    env = os.environ.copy()
-    env.setdefault("TZ", "UTC")
-    env["DEALII_WEBSITE_ROOT"] = str(cfg.root_dir)
-    if cfg.config_file is not None:
-        env["DEALII_WEBSITE_CONFIG"] = str(cfg.config_file)
-
-    cmd = [
-        sys.executable, "-m", "mkdocs", "build", "--clean",
-        "--config-file", str(cfg.root_dir / "mkdocs.yml"),
-        "--site-dir", str(staging_dir),
-    ]
-
+    output_dir = cfg.path("site", "output_dir")
+    build = output_dir / f"build-{datetime.datetime.now(datetime.UTC):%Y%m%dT%H%M%S-%f}"
+    env = {"TZ": "UTC", **os.environ}
+    if cfg.file:
+        env["DEALII_WEBSITE_CONFIG"] = str(cfg.file)
+    mkdocs = [sys.executable, "-m", "mkdocs", "build", "--site-dir", build]
     try:
-        proc = subprocess.run(cmd, cwd=str(cfg.root_dir), env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-        if proc.stdout:
-            print(proc.stdout, end="")
-
-        if log_path is not None:
-            log_path.parent.mkdir(parents=True, exist_ok=True)
-            try:
-                header = f"{git_head(cfg.root_dir)}\n"
-            except Exception:
-                header = ""
-            log_path.write_text(header + (proc.stdout or ""), encoding="utf-8")
-
-        if proc.returncode != 0:
-            raise RuntimeError(f"mkdocs build failed with exit code {proc.returncode}")
-
-        tb = cfg.optional_path("downloads", "tarballs_dir")
-        if cfg["downloads"]["enabled"] and tb and tb.is_dir():
-            n_files = generate_downloads_tree(tb, staging_dir / "downloads")
-            print(f"-- generated static /downloads/ index ({n_files} files linked)")
-
-        current_link = out_dir / "current"
-        atomic_symlink(staging_dir.name, current_link)
-        _prune_old_builds(out_dir, max(1, int(cfg["site"]["keep_builds"])), staging_dir)
-        print(f"-- published site at {current_link} -> {staging_dir.name}")
-        return current_link
+        result = subprocess.run(mkdocs, cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        print(result.stdout, end="")
+        if log:
+            log.parent.mkdir(parents=True, exist_ok=True)
+            log.write_text(f"{git_head(ROOT)}\n{result.stdout}", encoding="utf-8")
+        result.check_returncode()
     except BaseException:
-        shutil.rmtree(staging_dir, ignore_errors=True)
+        shutil.rmtree(build, ignore_errors=True)
         raise
 
+    atomic_symlink(build.name, output_dir / "current")
+    keep = max(1, cfg["site"]["keep_builds"])
+    for old in sorted(output_dir.glob("build-*"))[:-keep]:
+        shutil.rmtree(old, ignore_errors=True)
+    print(f"-- published {build}")
 
-def update_all(cfg: Config, force: bool = False) -> int:
+
+def _site_state(cfg: Config) -> str:
+    """Describe everything a website build depends on."""
+    tarballs_dir = cfg.tarballs_dir()
+    publications = cfg.path("publications", "path")
+    state = [
+        cfg.data,
+        git_head(ROOT),
+        git_head(publications) if cfg["publications"]["enabled"] else None,
+        [str(release) for release in list_releases(cfg)],
+        sorted(external_trees(cfg)),
+        list_tarballs(tarballs_dir) if tarballs_dir else None,
+    ]
+    return "\n".join(map(str, state)) + "\n"
+
+
+def update_all(cfg: Config, force: bool) -> int:
     """
-    Run a locked end-to-end update: documentation first (when enabled),
-    followed by static website repositories and a conditional site rebuild.
-
-    Documentation errors are caught and logged so that a failing Doxygen build
-    does not block static website updates. Returns 0 on success or when another
-    update holds the lock, and 1 if the documentation step failed.
+    Update documentation and repositories, then rebuild the website if anything
+    it depends on changed since the last successful build. A documentation
+    failure does not stop the website update but makes the return value 1.
     """
-    state_file = cfg.root_dir / "cache" / "site-state.sha256"
-    try:
-        with file_lock(cfg.root_dir / ".locks" / "update.lock"):
-            had_error = False
-            changed = False
+    lock_file = ROOT / ".locks" / "update.lock"
+    lock_file.parent.mkdir(exist_ok=True)
+    with lock_file.open("w") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print("-- another update is running; exiting")
+            return 0
 
-            if cfg["documentation"]["enabled"]:
-                try:
-                    if update_documentation(cfg, force=force):
-                        print("-- rebuild triggered by documentation")
-                        changed = True
-                except Exception as exc:
-                    print(f"ERROR: documentation update failed: {exc}", file=sys.stderr)
-                    had_error = True
+        status = 0
+        if cfg["documentation"]["enabled"]:
+            try:
+                update_documentation(cfg, force)
+            except Exception as error:
+                print(f"ERROR: documentation update failed: {error}", file=sys.stderr)
+                status = 1
+        if cfg["site"]["auto_pull_website"]:
+            update_repo("", cfg["site"]["branch"], ROOT)
+        for section in ("large_assets", "publications"):
+            if cfg[section]["enabled"]:
+                update_repo(*cfg.repo(section))
 
-            if cfg["site"]["auto_pull_website"]:
-                site_changed, _ = update_repo("", cfg["site"]["branch"], cfg.root_dir)
-                changed = changed or site_changed
-
-            if cfg["large_assets"]["enabled"]:
-                la_changed, _ = update_repo(
-                    cfg["large_assets"]["repo"],
-                    cfg["large_assets"]["branch"],
-                    cfg.path("large_assets", "path"),
-                )
-                if la_changed:
-                    print("-- rebuild triggered by large_assets")
-                    changed = True
-
-            if cfg["publications"]["enabled"]:
-                pub_changed, _ = update_repo(
-                    cfg["publications"]["repo"],
-                    cfg["publications"]["branch"],
-                    cfg.path("publications", "path"),
-                )
-                if pub_changed:
-                    print("-- rebuild triggered by publication-list")
-                    changed = True
-
-            doc_dir = cfg.path("documentation", "output_dir")
-            doc_entries = sorted(p.name for p in doc_dir.iterdir() if not p.name.startswith(".")) if doc_dir.is_dir() else []
-            tb = cfg.optional_path("downloads", "tarballs_dir") if cfg["downloads"]["enabled"] else None
-            state_digest = hashlib.sha256("\n".join([
-                f"tarballs={fingerprint_tarballs(tb)}",
-                f"docs={','.join(doc_entries)}",
-                f"releases={release_tags_fingerprint(cfg)}",
-                f"mathjax={(cfg.path('documentation', 'mathjax_dir') / 'MathJax.js').is_file()}",
-                f"pub_enabled={cfg['publications']['enabled']}",
-                f"large_assets_enabled={cfg['large_assets']['enabled']}",
-                f"fallback_url={cfg['site']['fallback_url']}",
-            ]).encode()).hexdigest()
-
-            prev_digest = state_file.read_text(encoding="utf-8").strip() if state_file.is_file() else ""
-            current_link = cfg.path("site", "output_dir") / "current"
-            if changed or force or state_digest != prev_digest or not current_link.exists():
-                build_site(cfg, log_path=cfg.path("site", "build_log"))
-                state_file.parent.mkdir(parents=True, exist_ok=True)
-                state_file.write_text(state_digest + "\n", encoding="utf-8")
-            else:
-                print("-- no changes detected; site is up to date")
-
-            return 1 if had_error else 0
-    except BlockingIOError:
-        print("-- another update process is already running; exiting")
-        return 0
+        state = _site_state(cfg)
+        state_file = ROOT / "cache" / "site-state"
+        up_to_date = state_file.is_file() and state_file.read_text(encoding="utf-8") == state
+        if up_to_date and not force and (cfg.path("site", "output_dir") / "current").exists():
+            print("-- the website is up to date")
+            return status
+        build_site(cfg, log=cfg.path("site", "build_log"))
+        state_file.parent.mkdir(exist_ok=True)
+        state_file.write_text(state, encoding="utf-8")
+        return status

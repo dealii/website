@@ -14,11 +14,50 @@
   font-size: 16px
 }
 
-/* input field for search on publication page */
+/* Publication list */
+.pub-chart { margin: 1.2rem 0 1.6rem; text-align: center; }
+.pub-chart svg { width: 100%; max-width: 680px; height: auto; }
+.pub-chart p { margin-top: 0.4rem; }
+.pub-chart text { font-size: 11px; fill: #555; }
+.pub-chart rect { fill: #3f6fa6; }
+.pub-chart rect.incomplete { fill: #b0bec5; }
+.pub-chart rect:hover { opacity: 0.8; }
+.pub-chart .axes { fill: none; stroke: #888; }
+.pub-chart .grid { stroke: #e0e0e0; }
+.pub-search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin: 1rem 0 1.2rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 4px;
+}
 #qs_field {
+  flex: 1 1 18rem;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.9rem;
   border: 2px solid black;
+  border-radius: 3px;
   background: lightgray;
 }
+#pub_reset {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 3px;
+  cursor: pointer;
+}
+#pub_stat { font-size: 0.85rem; color: var(--md-default-fg-color--light); }
+.pub-years { display: flex; flex-wrap: wrap; gap: 0.4rem 0.7rem; margin: 0.5rem 0 1.2rem; font-size: 0.85rem; }
+#qs_table { width: 100%; border-collapse: collapse; }
+#qs_table td { padding: 0.65rem 0; border-bottom: 1px solid var(--md-default-fg-color--lightest); }
+#qs_table .pub-year td { padding: 1.2rem 0 0.3rem; border-bottom-width: 2px; }
+#qs_table h3 { margin: 0; }
+#qs_table .pub-detail td { padding: 0.6rem 0.8rem; font-size: 0.85rem; background: var(--md-code-bg-color); }
+.pub-detail pre { margin: 0.4rem 0 0; overflow-x: auto; }
+.pub-links { margin-top: 0.25rem; font-size: 0.85rem; }
 
 /* Navigation for sub-pages are only visible on mobile */
 #mobile-nav-button {

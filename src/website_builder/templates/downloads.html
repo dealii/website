@@ -1,0 +1,33 @@
+{% set title = "Index of /downloads/" ~ (path ~ "/" if path.parts else "") %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ title }} — The deal.II Finite Element Library</title>
+  <link rel="stylesheet" href="/stylesheets/downloads.css">
+</head>
+<body>
+  <header>
+    <a href="/">deal.II</a> / <a href="/downloads/">downloads</a>
+    {% for part in path.parts %}
+    / <a href="/downloads/{{ path.parts[:loop.index] | join("/") }}/">{{ part }}</a>
+    {% endfor %}
+  </header>
+  <main>
+    <h1>{{ title }}</h1>
+    <table>
+      <thead><tr><th>Name</th><th>Last Modified</th><th>Size</th></tr></thead>
+      <tbody>
+        <tr class="dir"><td><a href="../">../</a></td><td>—</td><td>—</td></tr>
+        {% for dir in dirs %}
+        <tr class="dir"><td><a href="{{ dir.name }}/">{{ dir.name }}/</a></td><td>{{ dir.date }}</td><td>—</td></tr>
+        {% endfor %}
+        {% for file in files %}
+        <tr><td><a href="{{ file.name }}">{{ file.name }}</a></td><td>{{ file.date }}</td><td>{{ file.size }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

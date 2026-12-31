@@ -1,0 +1,23 @@
+/* Index pages of /downloads/, which do not use the MkDocs theme */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Roboto, sans-serif;
+  line-height: 1.5;
+  color: #1f2933;
+}
+a { color: #1f5c8b; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+header { padding: 0.9rem 1.5rem; font-size: 0.95rem; color: #fff; background: #546e7a; }
+header a { color: #fff; }
+main { max-width: 68rem; margin: 1.5rem auto; padding: 0 1.5rem 2.5rem; }
+h1 { margin: 0 0 1rem; font-size: 1.4rem; font-weight: 600; }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { padding: 0.45rem 0.6rem; border-bottom: 1px solid #e4e7eb; text-align: left; white-space: nowrap; color: #616e7c; }
+th { font-weight: 600; border-bottom-width: 2px; }
+th:last-child, td:last-child { text-align: right; }
+td:first-child { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; white-space: normal; word-break: break-all; }
+tr:hover td { background: #f5f7fa; }
+.dir a { font-weight: 600; }

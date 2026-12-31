@@ -10,136 +10,84 @@
 #
 # -----------------------------------------------------------------------------
 
-"""Release history generated from the vX.Y.Z tags of the deal.II repository."""
+"""Release history page, generated from the vX.Y.Z tags of the deal.II repository."""
 
 from __future__ import annotations
 
-import dataclasses
 import re
-from pathlib import Path
+from typing import NamedTuple
 
 from .config import Config
-from .git_utils import run_git
+from .utils import git
 
-_RELEASE_TAG_RE = re.compile(r"^v(\d+)\.(\d+)\.(\d+)$")
-_DOC_DIR_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
-_GITHUB_RELEASE_URL = "https://github.com/dealii/dealii/releases/tag/"
+_GITHUB_URL = "https://github.com/dealii/dealii/releases/tag/v"
+_PLACEHOLDER = """\
+!!! info "Release history not available"
+    This page is generated from the tags of
+    [dealii/dealii](https://github.com/dealii/dealii). Run `make setup` and
+    enable the documentation builder to clone it.
+"""
 
 
-@dataclasses.dataclass(frozen=True, order=True)
-class Release:
-    """One vX.Y.Z release tag with the commit date of the tagged revision."""
+class Release(NamedTuple):
+    version: tuple[int, ...]
+    date: str
 
-    version: tuple[int, int, int]
-    tag: str = dataclasses.field(compare=False)
-    date: str = dataclasses.field(compare=False)
+    def __str__(self) -> str:
+        return ".".join(map(str, self.version))
 
     @property
-    def name(self) -> str:
-        """Version string without the leading v."""
-        return ".".join(str(n) for n in self.version)
+    def link(self) -> str:
+        return f"[{self}]({_GITHUB_URL}{self}) ({self.date})"
 
 
-def list_releases(dealii_path: Path) -> list[Release]:
+def _parse_version(text: str) -> tuple[int, ...] | None:
+    """Parse a strict X.Y.Z version; anything else, such as X.Y.Z-rc1, gives None."""
+    return tuple(map(int, text.split("."))) if re.fullmatch(r"\d+\.\d+\.\d+", text) else None
+
+
+def list_releases(cfg: Config) -> list[Release]:
     """
-    Return all strict vX.Y.Z release tags in dealii_path (release candidates
-    excluded), sorted by ascending version. The date is the commit date of the
-    tagged revision, because some early tags were created long after the
-    release they mark.
+    Return all releases tagged in the deal.II checkout, oldest first, or an
+    empty list if documentation is disabled or the checkout is missing. Dates
+    are those of the tagged commits: the 8.0 and 8.1 tags were created later.
     """
-    # Annotated tags fill the dereferenced field, lightweight tags the plain one.
-    fmt = "%(refname:short)%09%(*committerdate:short)%(committerdate:short)"
-    lines = run_git(["for-each-ref", f"--format={fmt}", "refs/tags/v*"], cwd=dealii_path).stdout.splitlines()
-    releases: list[Release] = []
-    for line in lines:
-        tag, _, date = line.partition("\t")
-        if m := _RELEASE_TAG_RE.match(tag.strip()):
-            releases.append(Release(tuple(int(g) for g in m.groups()), tag.strip(), date.strip()))
-    return sorted(releases)
+    dealii = cfg.path("documentation", "dealii_path")
+    if not cfg["documentation"]["enabled"] or not dealii.is_dir():
+        return []
+    # The first date is set for annotated tags, the second for lightweight ones.
+    fmt = "%(refname:strip=2) %(*committerdate:short)%(committerdate:short)"
+    tags = git(dealii, "for-each-ref", f"--format={fmt}", "refs/tags/v*")
+    pairs = (line.split() for line in tags.splitlines())
+    return sorted(Release(version, date) for tag, date in pairs if (version := _parse_version(tag[1:])))
 
 
-def _documented_versions(doc_dir: Path) -> dict[tuple[int, int], tuple[int, int, int]]:
-    """
-    Map each X.Y release series to the highest X.Y.Z directory present in
-    doc_dir.
-    """
-    best: dict[tuple[int, int], tuple[int, int, int]] = {}
-    if doc_dir.is_dir():
-        for entry in doc_dir.iterdir():
-            if (m := _DOC_DIR_RE.match(entry.name)) and entry.is_dir():
-                ver = tuple(int(g) for g in m.groups())
-                best[ver[:2]] = max(best.get(ver[:2], ver), ver)
-    return best
+def _render_series(releases: list[Release], documented: list[tuple[int, ...]], is_current: bool) -> str:
+    """Render the list item of one X.Y series."""
+    *earlier, latest = releases
+    lines = [
+        f" -  **Version {latest}** ({latest.date}{', current release' if is_current else ''}):",
+        f"    [GitHub release page]({_GITHUB_URL}{latest})",
+    ]
+    if versions := [v for v in documented if v[:2] == latest.version[:2]]:
+        version = ".".join(map(str, max(versions)))
+        note = "" if version == str(latest) else f" (built for {version})"
+        lines.append(f"    and [generated documentation](/{version}/index.html){note}")
+    if earlier:
+        links = ", ".join(release.link for release in reversed(earlier))
+        lines.append(f"    <br>Earlier releases in this series: {links}")
+    return "\n".join(lines)
 
 
-def render_release_history(releases: list[Release], doc_dir: Path) -> str:
-    """
-    Render a Markdown list with one item per X.Y release series, newest first.
-    Each item names the latest patch release with its date and GitHub release
-    page, links the newest generated documentation available for the series
-    (which may belong to an earlier patch release), and lists the earlier
-    patch releases of the series.
-    """
-    series: dict[tuple[int, int], list[Release]] = {}
-    for rel in releases:
-        series.setdefault(rel.version[:2], []).append(rel)
-    documented = _documented_versions(doc_dir)
-    newest = max(series, default=None)
-
-    items: list[str] = []
-    for key in sorted(series, reverse=True):
-        *earlier, latest = series[key]
-        current = ", current release" if key == newest else ""
-        lines = [
-            f" -  **Version {latest.name}** ({latest.date}{current}):",
-            f"    [GitHub release page]({_GITHUB_RELEASE_URL}{latest.tag})",
-        ]
-        if doc := documented.get(key):
-            doc_name = ".".join(str(n) for n in doc)
-            note = "" if doc == latest.version else f" (built for {doc_name})"
-            lines.append(f"    and [generated documentation](/{doc_name}/index.html){note}")
-        if earlier:
-            links = ", ".join(
-                f"[{rel.name}]({_GITHUB_RELEASE_URL}{rel.tag}) ({rel.date})" for rel in reversed(earlier)
-            )
-            lines.append(f"    <br>Earlier releases in this series: {links}")
-        items.append("\n".join(lines))
-    return "\n\n".join(items)
-
-
-def get_release_history_fragment(cfg: Config) -> str:
-    """
-    Return the release history Markdown for the MkDocs hook. The tags come
-    from the deal.II checkout managed by the documentation component; an
-    admonition placeholder is returned if that component is disabled or the
-    checkout is missing.
-    """
-    if not cfg["documentation"]["enabled"]:
-        return (
-            '<div class="admonition info"><p class="admonition-title">Release history disabled</p>'
-            "<p>This local build has <code>documentation.enabled = false</code>. "
-            "Run <code>make setup</code> or enable <code>[documentation]</code> in "
-            "<code>website.toml</code> to generate the release history from the tags of "
-            '<a href="https://github.com/dealii/dealii">dealii/dealii</a>.</p></div>'
-        )
-
-    dealii_path = cfg.path("documentation", "dealii_path")
-    if not (dealii_path / ".git").exists():
-        return (
-            '<div class="admonition warning"><p class="admonition-title">deal.II repository not found</p>'
-            f"<p>Expected checkout at <code>{dealii_path}</code>. "
-            "Run <code>make setup</code> to clone it.</p></div>"
-        )
-
-    return render_release_history(list_releases(dealii_path), cfg.path("documentation", "output_dir"))
-
-
-def release_tags_fingerprint(cfg: Config) -> str:
-    """
-    Return the release tags as one string so update_all can detect new
-    releases, or "none" when the release history is not generated.
-    """
-    dealii_path = cfg.path("documentation", "dealii_path")
-    if not cfg["documentation"]["enabled"] or not (dealii_path / ".git").exists():
-        return "none"
-    return ",".join(rel.tag for rel in list_releases(dealii_path))
+def render_release_history(cfg: Config) -> str:
+    """Render a Markdown list of all X.Y series, newest first."""
+    series: dict[tuple[int, ...], list[Release]] = {}
+    for release in list_releases(cfg):
+        series.setdefault(release.version[:2], []).append(release)
+    if not series:
+        return _PLACEHOLDER
+    directories = cfg.path("documentation", "output_dir").glob("*/")
+    documented = [version for path in directories if (version := _parse_version(path.name))]
+    return "\n\n".join(
+        _render_series(series[key], documented, is_current=key == max(series)) for key in sorted(series, reverse=True)
+    )
