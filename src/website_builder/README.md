@@ -16,7 +16,7 @@ production.
 | `releases.py` | Release history generated from the `vX.Y.Z` tags of `repos/dealii`, linking each `X.Y` series to its newest directory under `documentation/`. |
 | `publications.py` | Pure-Python BibTeX parser, LaTeX-to-Unicode converter, SVG chart renderer, and HTML/JS generator for `dealii/publication-list`. |
 | `downloads.py` | Recursive static `index.html` generator, file symlinker, and directory-tree fingerprinter for `/downloads/`. |
-| `docs.py` | Pinned MathJax 2.7.9 download and SHA-256 verification, `vX.Y.Z` release tag detection, and CMake/Ninja Doxygen builds for releases and `developer`. |
+| `docs.py` | Optional pinned MathJax and Doxygen downloads with SHA-256 verification, `vX.Y.Z` release tag detection, and CMake/Ninja Doxygen builds for releases and `developer`. |
 | `server.py` | Threaded local HTTP preview server for `site/current` with the same 301 redirects configured in `apache/website.conf.in`. |
 
 ## Configuration and paths
@@ -56,11 +56,13 @@ component flag, so a documentation version that is missing locally also falls
 back. A build that provides every tree is left untouched.
 
 `website update` runs documentation first when `documentation.enabled` is
-true: it ensures MathJax 2.7.9 is installed, updates `repos/dealii` and
+true: it installs the pinned MathJax and Doxygen (each unless its
+`*_download` option is false, in which case web-based MathJax and the system
+`doxygen` are used), updates `repos/dealii` and
 `repos/code-gallery`, builds the highest strict `vX.Y.Z` tag once via a
 detached git worktree if `documentation/X.Y.Z` is missing (updating
 `documentation/current`), and rebuilds `documentation/developer` when the
-checked-out revisions differ from those recorded in
+checked-out revisions or the toolchain (Doxygen pin, CMake arguments) differ from those recorded in
 `cache/developer-docs.revision` after the last successful build, so a failed
 build is retried on the next run. Any exception in the documentation step is logged and
 recorded, but `update_all` still proceeds to pull `large_assets` and

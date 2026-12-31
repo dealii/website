@@ -10,7 +10,7 @@
 #
 # -----------------------------------------------------------------------------
 
-"""Local MathJax installation and Doxygen documentation builds for deal.II."""
+"""Pinned MathJax and Doxygen installation and documentation builds for deal.II."""
 
 from __future__ import annotations
 
@@ -29,29 +29,31 @@ from .git_utils import git_describe, run_git, update_repo
 from .releases import list_releases
 
 
-def ensure_mathjax(cfg: Config) -> Path:
+def _ensure_pinned_archive(label: str, url: str, sha256: str, target_dir: Path, marker: str) -> Path:
     """
-    Download, verify by SHA-256, and unpack the pinned MathJax archive into
-    the configured mathjax_dir if MathJax.js is not present yet. Returns the
-    installation directory.
+    Download the .tar.gz archive at url, verify it against sha256, and unpack
+    its single top-level directory as target_dir, unless target_dir already
+    holds this exact pin. The pin is recorded in target_dir/.pinned, so a
+    changed url or checksum replaces the installation. marker is a relative
+    path that must exist in the unpacked tree. Returns target_dir.
     """
-    target_dir = cfg.path("documentation", "mathjax_dir")
-    if (target_dir / "MathJax.js").is_file():
+    expected_sha = sha256.strip().lower()
+    pin = f"{url}\n{expected_sha}\n"
+    stamp = target_dir / ".pinned"
+    if (target_dir / marker).is_file() and stamp.is_file() and stamp.read_text(encoding="utf-8") == pin:
         return target_dir
 
-    url = cfg["documentation"]["mathjax_url"]
-    expected_sha = str(cfg["documentation"]["mathjax_sha256"]).lower()
-    print(f"-- downloading MathJax from {url}")
-
+    print(f"-- downloading {label} from {url}")
     target_dir.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="mathjax-", dir=str(target_dir.parent)) as tmp:
+    with tempfile.TemporaryDirectory(prefix=f"{target_dir.name}-", dir=str(target_dir.parent)) as tmp:
         tmp_path = Path(tmp)
-        archive = tmp_path / "mathjax.tar.gz"
+        archive = tmp_path / "archive.tar.gz"
         urllib.request.urlretrieve(url, archive)
 
-        digest = hashlib.sha256(archive.read_bytes()).hexdigest().lower()
+        with archive.open("rb") as f:
+            digest = hashlib.file_digest(f, "sha256").hexdigest()
         if expected_sha and digest != expected_sha:
-            raise RuntimeError(f"MathJax SHA-256 mismatch: expected {expected_sha}, got {digest}")
+            raise RuntimeError(f"{label} SHA-256 mismatch: expected {expected_sha}, got {digest}")
 
         extracted = tmp_path / "extracted"
         extracted.mkdir()
@@ -60,15 +62,62 @@ def ensure_mathjax(cfg: Config) -> Path:
 
         children = [p for p in extracted.iterdir() if p.is_dir()]
         src_root = children[0] if len(children) == 1 else extracted
-        if not (src_root / "MathJax.js").is_file():
-            raise RuntimeError(f"MathJax.js not found after unpacking {url}")
+        if not (src_root / marker).is_file():
+            raise RuntimeError(f"{marker} not found after unpacking {url}")
+        (src_root / ".pinned").write_text(pin, encoding="utf-8")
 
         if target_dir.exists():
             shutil.rmtree(target_dir)
         shutil.move(str(src_root), str(target_dir))
 
-    print(f"-- installed MathJax into {target_dir}")
+    print(f"-- installed {label} into {target_dir}")
     return target_dir
+
+
+def ensure_mathjax(cfg: Config) -> Path | None:
+    """
+    Install the pinned MathJax archive into the configured mathjax_dir when
+    documentation.mathjax_download is set and return that directory. Returns
+    None otherwise; documentation then loads MathJax from the web.
+    """
+    doc = cfg["documentation"]
+    if not doc["mathjax_download"]:
+        return None
+    return _ensure_pinned_archive(
+        "MathJax", doc["mathjax_url"], str(doc["mathjax_sha256"]), cfg.path("documentation", "mathjax_dir"), "MathJax.js"
+    )
+
+
+def ensure_doxygen(cfg: Config) -> Path | None:
+    """
+    Install the pinned Doxygen binary release into the configured doxygen_dir
+    when documentation.doxygen_download is set and return the path of the
+    doxygen executable. Returns None otherwise; CMake then uses the doxygen
+    it finds on the system.
+    """
+    doc = cfg["documentation"]
+    if not doc["doxygen_download"]:
+        return None
+    target_dir = _ensure_pinned_archive(
+        "Doxygen", doc["doxygen_url"], str(doc["doxygen_sha256"]), cfg.path("documentation", "doxygen_dir"), "bin/doxygen"
+    )
+    return target_dir / "bin" / "doxygen"
+
+
+def _toolchain_cmake_args(cfg: Config) -> list[str]:
+    """
+    Install the pinned tools that are enabled and return the CMake arguments
+    that select MathJax (local at /mathjax or web-based) and Doxygen (pinned
+    or system), followed by documentation.cmake_extra_args.
+    """
+    args = ["-DDEAL_II_DOXYGEN_USE_MATHJAX=ON"]
+    if ensure_mathjax(cfg) is not None:
+        args += ["-DDEAL_II_DOXYGEN_USE_ONLINE_MATHJAX=OFF", "-DMATHJAX_PATH=/mathjax"]
+    else:
+        args += ["-DDEAL_II_DOXYGEN_USE_ONLINE_MATHJAX=ON"]
+    if (doxygen := ensure_doxygen(cfg)) is not None:
+        args += [f"-DDOXYGEN_EXECUTABLE={doxygen}"]
+    return args + [str(x) for x in cfg["documentation"].get("cmake_extra_args", [])]
 
 
 def _build_doxygen_tree(
@@ -81,8 +130,8 @@ def _build_doxygen_tree(
     work_parent: Path,
 ) -> None:
     """
-    Configure deal.II in an isolated temporary build directory with Ninja,
-    local /mathjax, and Code Gallery enabled, run `ninja documentation`, copy
+    Configure deal.II in an isolated temporary build directory with Ninja
+    and Code Gallery enabled, run `ninja documentation`, copy
     doxygen.log and doxygen.err if produced, and move the installed doc tree
     to install_doc_dir.
     """
@@ -96,9 +145,6 @@ def _build_doxygen_tree(
             "cmake", "-G", "Ninja",
             "-DCMAKE_BUILD_TYPE=Debug",
             "-DDOCUMENTATION=ON",
-            "-DDEAL_II_DOXYGEN_USE_MATHJAX=ON",
-            "-DDEAL_II_DOXYGEN_USE_ONLINE_MATHJAX=OFF",
-            "-DMATHJAX_PATH=/mathjax",
             f"-DDEAL_II_CODE_GALLERY_DIRECTORY={code_gallery_src}",
             f"-DCMAKE_INSTALL_PREFIX={install_dir}",
             f"-DDEAL_II_PACKAGE_VERSION={package_version}",
@@ -135,11 +181,11 @@ def _latest_release_tag(dealii_path: Path) -> tuple[str, str] | None:
     return (releases[-1].tag, releases[-1].name) if releases else None
 
 
-def _ensure_current_release_docs(cfg: Config) -> bool:
+def _ensure_current_release_docs(cfg: Config, cmake_args: list[str]) -> bool:
     """
     Fetch tags from deal.II, determine the latest vX.Y.Z release, and build
     its documentation once via a detached git worktree if documentation/X.Y.Z
-    does not exist yet. Keeps the documentation/current symlink pointed at the
+    does not exist yet, configuring with cmake_args. Keeps the documentation/current symlink pointed at the
     latest release and returns True if a build was performed.
     """
     doc = cfg["documentation"]
@@ -177,7 +223,7 @@ def _ensure_current_release_docs(cfg: Config) -> bool:
                 code_gallery_src=cfg.path("documentation", "code_gallery_path"),
                 install_doc_dir=staged_doc,
                 package_version=release,
-                cmake_extra_args=[str(x) for x in doc.get("cmake_extra_args", [])],
+                cmake_extra_args=cmake_args,
                 jobs=max(0, int(doc.get("jobs", 0))),
                 work_parent=staging,
             )
@@ -192,10 +238,11 @@ def _ensure_current_release_docs(cfg: Config) -> bool:
 
 def update_documentation(cfg: Config, force: bool = False) -> bool:
     """
-    Ensure local MathJax, update deal.II and Code Gallery checkouts, build
-    the latest vX.Y.Z release documentation if missing, and atomically rebuild
-    developer documentation when force is set or the checked-out revisions
-    differ from those of the last successful build. The built revisions are
+    Install the pinned MathJax and Doxygen when enabled, update deal.II and
+    Code Gallery checkouts, build the latest vX.Y.Z release documentation if
+    missing, and atomically rebuild developer documentation when force is set
+    or the checked-out revisions or the toolchain differ from those of the
+    last successful build. The built revisions are
     recorded only after publishing, so a failed build is retried on the next
     run. Returns True if any documentation tree was built.
     """
@@ -203,7 +250,7 @@ def update_documentation(cfg: Config, force: bool = False) -> bool:
     if not doc["enabled"]:
         return False
 
-    ensure_mathjax(cfg)
+    cmake_args = _toolchain_cmake_args(cfg)
     out_dir = cfg.path("documentation", "output_dir")
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -212,10 +259,14 @@ def update_documentation(cfg: Config, force: bool = False) -> bool:
     _, cg_head = update_repo(doc["code_gallery_repo"], doc["code_gallery_branch"], cg_path)
     _, dealii_head = update_repo(doc["dealii_repo"], doc["dealii_branch"], dealii_path)
 
-    built_any = _ensure_current_release_docs(cfg)
+    built_any = _ensure_current_release_docs(cfg, cmake_args)
     dev_link = out_dir / "developer"
     revision_file = cfg.root_dir / "cache" / "developer-docs.revision"
-    revision = f"dealii={dealii_head}\ncode-gallery={cg_head}\n"
+    doxygen_pin = doc["doxygen_url"] if doc["doxygen_download"] else "system"
+    revision = (
+        f"dealii={dealii_head}\ncode-gallery={cg_head}\n"
+        f"doxygen={doxygen_pin}\ncmake={' '.join(cmake_args)}\n"
+    )
     built_revision = revision_file.read_text(encoding="utf-8") if revision_file.is_file() else ""
     if not force and dev_link.exists() and built_revision == revision:
         print("-- dealii and code-gallery did not change; developer docs up to date")
@@ -232,7 +283,7 @@ def update_documentation(cfg: Config, force: bool = False) -> bool:
         code_gallery_src=cg_path,
         install_doc_dir=staged_dev,
         package_version=package_version,
-        cmake_extra_args=[str(x) for x in doc.get("cmake_extra_args", [])],
+        cmake_extra_args=cmake_args,
         jobs=max(0, int(doc.get("jobs", 0))),
         work_parent=staging,
     )

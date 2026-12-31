@@ -22,7 +22,7 @@ import json
 from pathlib import Path
 
 from .config import Config, format_config_summary, load_config, validate_config
-from .docs import ensure_mathjax
+from .docs import ensure_doxygen, ensure_mathjax
 from .git_utils import ensure_repo
 from .server import serve_site
 from .site import build_site, update_all
@@ -56,7 +56,7 @@ def _write_toml(path: Path, sections: dict[str, dict[str, object]]) -> None:
 def _cmd_setup(cfg: Config, args: argparse.Namespace) -> int:
     """
     Write website.toml from interactive prompts or CLI flags, then clone
-    the enabled repositories and download MathJax when
+    the enabled repositories and download MathJax and Doxygen when
     documentation is enabled.
     """
     target = cfg.config_file or (cfg.root_dir / "website.toml")
@@ -79,7 +79,7 @@ def _cmd_setup(cfg: Config, args: argparse.Namespace) -> int:
         pub_en = _ask_bool("Enable publication list (clones dealii/publication-list)?", p["enabled"])
         dl_en = _ask_bool("Enable static /downloads/ mirror index for a local tarballs dir?", d["enabled"])
         tb_dir = _ask_str("Path to tarballs directory", str(d["tarballs_dir"])) if dl_en else ""
-        doc_en = _ask_bool("Enable Doxygen documentation builder (dealii + code-gallery + MathJax)?", doc["enabled"])
+        doc_en = _ask_bool("Enable Doxygen documentation builder (dealii + code-gallery + MathJax + Doxygen)?", doc["enabled"])
 
     _write_toml(target, {
         "site": {"host": host, "auto_pull_website": auto_pull},
@@ -97,6 +97,7 @@ def _cmd_setup(cfg: Config, args: argparse.Namespace) -> int:
         ensure_repo(new_cfg["publications"]["repo"], new_cfg["publications"]["branch"], new_cfg.path("publications", "path"))
     if new_cfg["documentation"]["enabled"]:
         ensure_mathjax(new_cfg)
+        ensure_doxygen(new_cfg)
         ensure_repo(new_cfg["documentation"]["dealii_repo"], new_cfg["documentation"]["dealii_branch"], new_cfg.path("documentation", "dealii_path"))
         ensure_repo(new_cfg["documentation"]["code_gallery_repo"], new_cfg["documentation"]["code_gallery_branch"], new_cfg.path("documentation", "code_gallery_path"))
 

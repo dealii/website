@@ -88,7 +88,7 @@ enabled = false
 tarballs_dir = ""
 
 [documentation]
-# Whether to manage MathJax and generate/update Doxygen documentation.
+# Whether to generate and update Doxygen documentation.
 enabled = false
 
 # Directory holding versioned documentation (`8.5.1/`, `9.8.0/`, `current`,
@@ -106,11 +106,20 @@ code_gallery_repo = "https://github.com/dealii/code-gallery.git"
 code_gallery_branch = "master"
 code_gallery_path = "repos/code-gallery"
 
-# Pinned MathJax 2.7.9 archive (served locally at `/mathjax/` for both
-# `current_release` and `developer` documentation).
+# Whether to download the pinned MathJax archive below and serve it locally at
+# `/mathjax/`. When false, generated documentation loads MathJax from the web.
+mathjax_download = true
 mathjax_dir = "mathjax"
 mathjax_url = "https://github.com/mathjax/MathJax/archive/refs/tags/2.7.9.tar.gz"
 mathjax_sha256 = "c9167279c87da044f2ff910ad573a02ce90354cb59440ae568eb86e1630f65df"
+
+# Whether to download the pinned Doxygen binary release below (Linux x86_64)
+# and build documentation with it. When false, the `doxygen` that CMake finds
+# on the system is used. Changing the pin rebuilds developer documentation.
+doxygen_download = true
+doxygen_dir = "tools/doxygen"
+doxygen_url = "https://github.com/doxygen/doxygen/releases/download/Release_1_19_0/doxygen-1.19.0.linux.bin.tar.gz"
+doxygen_sha256 = "81b3d53e3bf0d99c809b027f12778bfd5f969d30a2a474d1c1c7e38a33e7eef9"
 
 # Extra CMake arguments passed when configuring documentation builds.
 cmake_extra_args = []

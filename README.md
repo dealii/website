@@ -4,7 +4,7 @@ Static website, publication list, downloads mirror index, and Doxygen
 documentation builder for [dealii.org](https://www.dealii.org/).
 
 Everything runs directly from a checkout of this repository. Runtime
-directories (`.venv`, `bin`, `repos`, `mathjax`, `documentation`, `site`,
+directories (`.venv`, `bin`, `repos`, `mathjax`, `tools`, `documentation`, `site`,
 `cache`) are ignored by git.
 
 ## Quick start (local preview)
@@ -17,8 +17,11 @@ documentation builder):
 
 ```sh
 apt install git make python3 python3-venv \
-            cmake ninja-build doxygen graphviz perl g++
+            cmake ninja-build graphviz perl g++
 ```
+
+Doxygen itself is downloaded as a pinned upstream binary; install the
+`doxygen` package as well if you set `documentation.doxygen_download = false`.
 
 ```sh
 make setup    # creates .venv, asks which optional components to enable, writes website.toml
@@ -54,9 +57,9 @@ bin/website check
 | Command | Description |
 |---|---|
 | `check` | Validate configuration and print all effective settings. |
-| `setup` | Interactively (or via `--non-interactive`) configure `website.toml` and bootstrap repos/MathJax. |
+| `setup` | Interactively (or via `--non-interactive`) configure `website.toml` and bootstrap repos/MathJax/Doxygen. |
 | `build` | Build the static site from current local files without pulling git repos or running Doxygen; atomically swaps `site/current`. |
-| `update` | Pull configured repos, update MathJax / latest `vX.Y.Z` release docs (if missing) / `developer` docs (if enabled, fault-isolated), and rebuild `site/current` if anything changed. |
+| `update` | Pull configured repos, update MathJax and Doxygen / latest `vX.Y.Z` release docs (if missing) / `developer` docs (if enabled, fault-isolated), and rebuild `site/current` if anything changed. |
 | `serve` | Serve `site/current` locally (with the historic `.html` redirects). |
 
 ## Optional components
@@ -78,7 +81,9 @@ a minimal local build has no dead links.
   directory (including subdirectories) and generates static `index.html` pages
   and file symlinks under `/downloads/`.
 - **Documentation** (`[documentation]`): manages a pinned local copy of
-  MathJax 2.7.9 at `/mathjax/`, clones `dealii` and `code-gallery`,
+  MathJax 2.7.9 at `/mathjax/` (`mathjax_download`) and a pinned Doxygen
+  binary in `tools/doxygen` (`doxygen_download`), clones `dealii` and
+  `code-gallery`,
   auto-detects the latest `vX.Y.Z` release tag and builds it once if its
   directory is missing (linking `current` to it), and updates `developer`
   atomically. Any pre-existing `X.Y.Z` directories unpacked under

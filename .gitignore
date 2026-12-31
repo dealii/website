@@ -5,6 +5,7 @@ documentation/
 mathjax/
 repos/
 site/
+tools/
 website.toml
 __pycache__/
 *.pyc
