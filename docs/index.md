@@ -7,7 +7,7 @@ title: deal.II
 
 !!! note ""
 
-    <b>What it is</b>: A C++ software library supporting the creation of finite element codes and an open community of users and developers. ([About deal.II](about/index.md))
+    <b>What it is</b>: A very fancy C++ software library supporting the creation of finite element codes and an open community of users and developers. ([About deal.II](about/index.md))
 
     <b>Mission</b>: To provide well-documented tools to build finite element codes for a broad variety of PDEs, from laptops to supercomputers. ([deal.II documentation](/current/doxygen/deal.II/))
 
