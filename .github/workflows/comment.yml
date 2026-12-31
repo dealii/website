@@ -1,0 +1,43 @@
+# -----------------------------------------------------------------------------
+#
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
+# Copyright (C) 2026 by the deal.II authors
+#
+# This file is part of the deal.II library.
+#
+# Detailed license information governing the source code and contributions
+# can be found in LICENSE.md and CONTRIBUTING.md at the top level directory.
+#
+# -----------------------------------------------------------------------------
+
+name: comment
+
+# Pull requests from forks only get a read-only token. This workflow runs with
+# the version on main and may comment; it must never run code of the pull request.
+on:
+  workflow_run:
+    workflows: [website]
+    types: [completed]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  comment:
+    name: link website diff
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      HEAD: ${{ github.event.workflow_run.head_repository.owner.login }}:${{ github.event.workflow_run.head_branch }}
+      SHA: ${{ github.event.workflow_run.head_sha }}
+      URL: ${{ github.event.workflow_run.html_url }}
+    steps:
+      - name: Create or update the comment
+        run: |
+          number=$(gh api -X GET "repos/$GH_REPO/pulls" -f state=open -f head="$HEAD" --jq '.[0].number // empty')
+          test -n "$number" || exit 0
+          gh pr comment "$number" --edit-last --create-if-none \
+            --body "[What changes on the website]($URL) with $SHA"
