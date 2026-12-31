@@ -1,0 +1,53 @@
+# -----------------------------------------------------------------------------
+#
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
+# Copyright (C) 2026 by the deal.II authors
+#
+# This file is part of the deal.II library.
+#
+# Detailed license information governing the source code and contributions
+# can be found in LICENSE.md and CONTRIBUTING.md at the top level directory.
+#
+# -----------------------------------------------------------------------------
+
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: build and compare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Build the website
+        run: |
+          make venv
+          .venv/bin/python -m mkdocs build --strict --site-dir "$RUNNER_TEMP/new"
+
+      # The first parent is the target branch of a pull request, or the previous
+      # state of main.
+      - name: Build the website without this change
+        run: |
+          git worktree add "$RUNNER_TEMP/base" HEAD^1
+          cd "$RUNNER_TEMP/base"
+          make venv
+          .venv/bin/python -m mkdocs build --site-dir "$RUNNER_TEMP/old"
+
+      - name: Summarize the changes
+        run: python3 .github/website_diff.py "$RUNNER_TEMP/old" "$RUNNER_TEMP/new" >> "$GITHUB_STEP_SUMMARY"
