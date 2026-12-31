@@ -10,184 +10,77 @@
 #
 # -----------------------------------------------------------------------------
 
-"""Configuration loading, validation, file locking, and atomic symlink helpers."""
+"""Configuration: defaults.toml merged with an optional override file."""
 
 from __future__ import annotations
 
-import contextlib
-import fcntl
+import dataclasses
 import os
-import tempfile
 import tomllib
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any
+
+# The package is installed in editable mode, so this is the website checkout.
+ROOT = Path(__file__).resolve().parents[2]
 
 
+@dataclasses.dataclass
 class Config:
-    """
-    Merged TOML configuration backed by defaults.toml and an optional
-    override file. Relative paths are resolved against root_dir.
-    """
+    """Effective settings. Relative paths are resolved against ROOT."""
 
-    def __init__(self, root_dir: Path, config_file: Path | None, data: dict[str, Any]) -> None:
-        self.root_dir = root_dir
-        self.config_file = config_file
-        self.data = data
+    file: Path | None
+    data: dict[str, dict[str, Any]]
 
     def __getitem__(self, section: str) -> dict[str, Any]:
-        """Return the configuration table for a top-level TOML section."""
         return self.data[section]
 
     def path(self, section: str, key: str) -> Path:
-        """
-        Resolve a configured filesystem path, expanding ~ and interpreting
-        relative paths against root_dir.
-        """
-        raw = str(self.data[section][key]).strip()
-        p = Path(raw).expanduser()
-        return p if p.is_absolute() else (self.root_dir / p).resolve()
+        return (ROOT / Path(self[section][key]).expanduser()).resolve()
 
-    def optional_path(self, section: str, key: str) -> Path | None:
-        """
-        Resolve an optional path setting, returning None when the configured
-        value is empty or unset.
-        """
-        raw = str(self.data[section].get(key, "")).strip()
-        return self.path(section, key) if raw else None
+    def repo(self, section: str, prefix: str = "") -> tuple[str, str, Path]:
+        """Return URL, branch, and checkout path of a managed repository."""
+        table = self[section]
+        return table[f"{prefix}repo"], table[f"{prefix}branch"], self.path(section, f"{prefix}path")
+
+    def tarballs_dir(self) -> Path | None:
+        """Return the tarballs directory if downloads are enabled and it exists."""
+        if not self["downloads"]["enabled"] or not self["downloads"]["tarballs_dir"]:
+            return None
+        path = self.path("downloads", "tarballs_dir")
+        return path if path.is_dir() else None
 
 
-def find_root_dir(start: Path | None = None) -> Path:
+def load_config(override: str | Path | None = None) -> Config:
     """
-    Locate the website repository root by searching upward from start (or
-    the working directory and package location) for a directory containing both
-    defaults.toml and mkdocs.yml. DEALII_WEBSITE_ROOT overrides discovery.
+    Merge defaults.toml with the first of: the given override file, the file
+    named by DEALII_WEBSITE_CONFIG, website.toml (if present).
     """
-    if env_root := os.environ.get("DEALII_WEBSITE_ROOT"):
-        return Path(env_root).resolve()
-
-    for candidate in (start or Path.cwd(), Path(__file__).resolve().parents[2]):
-        cur = candidate.resolve()
-        for parent in (cur, *cur.parents):
-            if (parent / "defaults.toml").is_file() and (parent / "mkdocs.yml").is_file():
-                return parent
-    return Path.cwd().resolve()
-
-
-def _deep_merge(base: dict[str, Any], override: dict[str, Any]) -> dict[str, Any]:
-    """
-    Recursively merge override into a copy of base, descending into nested
-    dictionaries while replacing scalar and list values.
-    """
-    merged = dict(base)
-    for k, v in override.items():
-        merged[k] = _deep_merge(merged[k], v) if isinstance(v, dict) and isinstance(merged.get(k), dict) else v
-    return merged
+    data = tomllib.loads((ROOT / "defaults.toml").read_text(encoding="utf-8"))
+    if override := override or os.environ.get("DEALII_WEBSITE_CONFIG"):
+        file = Path(override).resolve()
+    else:
+        file = ROOT / "website.toml"
+        if not file.is_file():
+            return Config(None, data)
+    for section, values in tomllib.loads(file.read_text(encoding="utf-8")).items():
+        data.setdefault(section, {}).update(values)
+    return Config(file, data)
 
 
-def load_config(config_path: str | Path | None = None, root_dir: Path | None = None) -> Config:
-    """
-    Load defaults.toml from the repository root and merge an override file
-    when present. Override precedence is: explicit config_path, the
-    DEALII_WEBSITE_CONFIG environment variable, then website.toml in root_dir.
-    """
-    root = find_root_dir(root_dir)
-    with (root / "defaults.toml").open("rb") as f:
-        data: dict[str, Any] = tomllib.load(f)
-
-    cfg_file: Path | None = None
-    if config_path is not None:
-        p = Path(config_path)
-        cfg_file = p if p.is_absolute() else (Path.cwd() / p).resolve()
-        if not cfg_file.is_file():
-            raise FileNotFoundError(f"Config file not found: {cfg_file}")
-    elif env_cfg := os.environ.get("DEALII_WEBSITE_CONFIG"):
-        p = Path(env_cfg).resolve()
-        cfg_file = p if p.is_file() else None
-    elif (root / "website.toml").is_file():
-        cfg_file = (root / "website.toml").resolve()
-
-    if cfg_file is not None:
-        with cfg_file.open("rb") as f:
-            data = _deep_merge(data, tomllib.load(f))
-
-    return Config(root_dir=root, config_file=cfg_file, data=data)
-
-
-def format_config_summary(cfg: Config) -> str:
-    """
-    Format the repository root, active override file, and every effective
-    TOML setting as a multi-line string for `website check`.
-    """
-    lines = [
-        f"root_dir    = {cfg.root_dir}",
-        f"config_file = {cfg.config_file or '(defaults.toml only)'}",
-    ]
-    for section, values in cfg.data.items():
-        lines.append(f"\n[{section}]")
-        for key, val in values.items():
-            lines.append(f"  {key:<22} = {val}")
-    return "\n".join(lines)
-
-
-def validate_config(cfg: Config) -> list[str]:
-    """
-    Check the active configuration for missing required files or uncloned
-    component directories. Returns a list of strings prefixed with ERROR: or
-    WARNING:.
-    """
-    issues: list[str] = []
-    if not (cfg.root_dir / "mkdocs.yml").is_file():
-        issues.append(f"ERROR: mkdocs.yml not found in {cfg.root_dir}")
+def find_issues(cfg: Config) -> list[str]:
+    """Return messages, starting with ERROR: or WARNING:, about missing directories."""
+    issues = []
     if cfg["downloads"]["enabled"]:
-        tb = cfg.optional_path("downloads", "tarballs_dir")
-        if tb is None:
+        if not cfg["downloads"]["tarballs_dir"]:
             issues.append("ERROR: downloads.enabled = true but downloads.tarballs_dir is empty")
-        elif not tb.is_dir():
-            issues.append(f"WARNING: downloads.tarballs_dir does not exist: {tb}")
-    if cfg["large_assets"]["enabled"] and not cfg.path("large_assets", "path").is_dir():
-        issues.append(f"WARNING: large_assets.path missing: {cfg.path('large_assets', 'path')} (run `make setup`)")
-    if cfg["publications"]["enabled"] and not cfg.path("publications", "path").is_dir():
-        issues.append(f"WARNING: publications.path missing: {cfg.path('publications', 'path')} (run `make setup`)")
-    if cfg["documentation"]["enabled"]:
-        for key in ("dealii_path", "code_gallery_path"):
-            p = cfg.path("documentation", key)
-            if not p.is_dir():
-                issues.append(f"WARNING: documentation.{key} missing: {p}")
+        elif not cfg.tarballs_dir():
+            issues.append(f"WARNING: downloads.tarballs_dir does not exist: {cfg.path('downloads', 'tarballs_dir')}")
+    for section, key in (
+        ("large_assets", "path"),
+        ("publications", "path"),
+        ("documentation", "dealii_path"),
+        ("documentation", "code_gallery_path"),
+    ):
+        if cfg[section]["enabled"] and not cfg.path(section, key).is_dir():
+            issues.append(f"WARNING: {section}.{key} missing: {cfg.path(section, key)} (run `make setup`)")
     return issues
-
-
-@contextlib.contextmanager
-def file_lock(lock_path: Path) -> Iterator[None]:
-    """
-    Acquire an exclusive non-blocking flock on lock_path and record the
-    current PID. Raises BlockingIOError immediately if another process holds
-    the lock.
-    """
-    lock_path.parent.mkdir(parents=True, exist_ok=True)
-    with lock_path.open("w") as f:
-        fcntl.flock(f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-        try:
-            f.write(f"{os.getpid()}\n")
-            f.flush()
-            yield
-        finally:
-            fcntl.flock(f.fileno(), fcntl.LOCK_UN)
-
-
-def atomic_symlink(target: str | Path, link_path: Path) -> None:
-    """
-    Create a temporary symlink in link_path's parent directory pointing to
-    target and atomically rename it over link_path so readers always observe an
-    existing target.
-    """
-    link_path.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp_name = tempfile.mkstemp(prefix=f".{link_path.name}.", dir=str(link_path.parent))
-    os.close(fd)
-    os.unlink(tmp_name)
-    try:
-        os.symlink(str(target), tmp_name)
-        os.replace(tmp_name, link_path)
-    except BaseException:
-        if os.path.lexists(tmp_name):
-            os.unlink(tmp_name)
-        raise
