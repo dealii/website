@@ -1,0 +1,95 @@
+# -----------------------------------------------------------------------------
+#
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
+# Copyright (C) 2026 by the deal.II authors
+#
+# This file is part of the deal.II library.
+#
+# Detailed license information governing the source code and contributions
+# can be found in LICENSE.md and CONTRIBUTING.md at the top level directory.
+#
+# -----------------------------------------------------------------------------
+
+name: Deployment
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/deployment.yml
+      - apache/**
+      - src/**
+      - systemd/**
+      - Makefile
+      - defaults.toml
+      - mkdocs.yml
+      - pyproject.toml
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deployment:
+    name: systemd and Apache
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ROOT: /srv/www/dealii.org/website
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # As on the server, the checkout is inside the home directory of its owner.
+      - name: Install the website builder
+        run: |
+          sudo useradd --system --create-home --home-dir /srv/www/dealii.org website
+          sudo chmod 755 /srv/www/dealii.org
+          printf '[publications]\nenabled = true\n' > website.toml
+          sudo cp -r . "$ROOT"
+          sudo chown -R website: "$ROOT"
+          sudo -u website make -C "$ROOT"
+
+      - name: Update the website with systemd
+        run: |
+          sudo cp "$ROOT"/bin/website-update.{service,timer} /etc/systemd/system/
+          sudo systemctl daemon-reload
+          sudo systemctl start website-update.service
+          sudo systemctl start website-update.service
+          sudo journalctl -u website-update.service | grep "the website is up to date"
+          sudo systemctl start website-update.timer
+
+      - name: Serve the website with Apache
+        run: |
+          sudo cp "$ROOT/bin/website.conf" /etc/apache2/sites-available/
+          echo "Listen 3000" | sudo tee /etc/apache2/conf-enabled/listen.conf
+          sudo a2enmod rewrite deflate filter headers
+          sudo a2ensite website
+          sudo apachectl configtest
+          sudo systemctl restart apache2
+
+      - name: Request pages
+        run: |
+          expect() {
+            status=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:3000$2")
+            echo "$status $2"
+            test "$status" = "$1"
+          }
+          expect 200 /
+          expect 200 /community/publications/
+          expect 200 /stylesheets/extra.css
+          expect 301 /authors.html
+          expect 403 /.git/config
+          expect 404 /nonexistent
+
+      - name: Show the logs
+        if: failure()
+        run: |
+          sudo journalctl --no-pager -u website-update.service -u apache2
+          sudo sh -c 'tail -n 50 /var/log/apache2/*error.log'
