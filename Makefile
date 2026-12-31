@@ -12,9 +12,8 @@
 
 ## -----------------------------------------------------------------------------
 ##
-## Builds the local Python environment, installs the website builder CLI into
-## bin/, and renders the Apache and systemd configuration files for this
-## directory and its owner.
+## Installs the website builder into .venv and bin/, and renders the Apache and
+## systemd configuration for this directory and its owner.
 ##
 ## -----------------------------------------------------------------------------
 
@@ -24,10 +23,8 @@ OWNER := $(shell stat -c %U .)
 OWNER_HOME := $(shell getent passwd $(OWNER) | cut -d: -f6)
 TEMPLATES := $(wildcard apache/*.in systemd/*.in)
 
-# Read host from website.toml if present, otherwise defaults.toml.
-HOST ?= $(shell $(PYTHON) -c 'import os, tomllib; \
-  print(next((h for f in ("website.toml", "defaults.toml") if os.path.exists(f) \
-              and (h := tomllib.load(open(f, "rb")).get("site", {}).get("host"))), "dealii.org"))')
+HOST ?= $(shell PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 $(PYTHON) -c \
+  'from website_builder.config import load_config; print(load_config()["site"]["host"])')
 
 .PHONY: all venv templates setup check build update serve clean
 
@@ -59,17 +56,8 @@ setup: venv
 	@bin/website setup
 	@$(MAKE) templates
 
-check: venv
-	@bin/website check
-
-build: venv
-	@bin/website build
-
-update: venv
-	@bin/website update
-
-serve: venv
-	@bin/website serve
+check build update serve: venv
+	@bin/website $@
 
 clean:
 	rm -rf $(VENV) bin/website bin/website.conf bin/website-*.service bin/website-*.timer

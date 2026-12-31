@@ -10,13 +10,6 @@
 #
 # -----------------------------------------------------------------------------
 
-# -----------------------------------------------------------------------------
-#
-# Updates the deal.II documentation (if enabled) and static website.
-# Started by website-update.timer.
-#
-# -----------------------------------------------------------------------------
-
 [Unit]
 Description=Update the deal.II website and documentation
 After=network-online.target
