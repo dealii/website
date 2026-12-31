@@ -10,7 +10,7 @@
 #
 # -----------------------------------------------------------------------------
 
-name: Deployment
+name: deployment
 
 on:
   pull_request:
@@ -36,7 +36,7 @@ concurrency:
 
 jobs:
   deployment:
-    name: systemd and Apache
+    name: systemd apache
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
