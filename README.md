@@ -1,7 +1,7 @@
 # The deal.II Website
 
 Static website, publication list, downloads mirror index, and Doxygen
-documentation builder for [dealii.org](https://www.dealii.org/).
+documentation builder for [dealii.org](https://dealii.org/).
 
 Everything runs directly from a checkout of this repository. Runtime
 directories (`.venv`, `bin`, `repos`, `mathjax`, `tools`, `documentation`, `site`,
@@ -66,7 +66,7 @@ bin/website check
 
 Every component below is off by default. Root-relative links into a tree
 that a build does not provide (`/large_assets/`, `/developer/`, `/downloads/`,
-...) are pointed at `site.fallback_url` (`https://www.dealii.org`) instead, so
+...) are pointed at `site.fallback_url` (`https://dealii.org/`) instead, so
 a minimal local build has no dead links.
 
 - **Large assets** (`[large_assets]`): clones `dealii/website-large_assets`

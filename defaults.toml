@@ -24,7 +24,7 @@
 
 [site]
 # Public hostname used in generated Apache configuration.
-host = "www.dealii.org"
+host = "dealii.org"
 
 # Directory where staged site builds and the atomic `current` symlink live.
 output_dir = "site"
@@ -35,7 +35,7 @@ keep_builds = 2
 # Public website that root-relative links are pointed at when the tree they
 # refer to (large assets, documentation, downloads) is not available in this
 # build. Leave empty to keep such links unchanged.
-fallback_url = "https://www.dealii.org"
+fallback_url = "https://dealii.org/"
 
 # Whether `update` should fetch the website repository itself and hard-reset
 # it to the tracked branch, discarding local changes.

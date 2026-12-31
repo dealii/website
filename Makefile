@@ -27,7 +27,7 @@ TEMPLATES := $(wildcard apache/*.in systemd/*.in)
 # Read host from website.toml if present, otherwise defaults.toml.
 HOST ?= $(shell $(PYTHON) -c 'import os, tomllib; \
   print(next((h for f in ("website.toml", "defaults.toml") if os.path.exists(f) \
-              and (h := tomllib.load(open(f, "rb")).get("site", {}).get("host"))), "www.dealii.org"))')
+              and (h := tomllib.load(open(f, "rb")).get("site", {}).get("host"))), "dealii.org"))')
 
 .PHONY: all venv templates setup check build update serve clean
 
