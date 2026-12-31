@@ -29,23 +29,29 @@
   RewriteRule "^/publications\.html$" "/community/publications/" [R=301,L]
   RewriteRule "^/code-gallery\.html$" "/gallery_applications/code_gallery/" [R=301,L]
 
-  # MathJax is a pinned release:
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Content-Security-Policy "frame-ancestors 'self'; base-uri 'self'"
+
+  FileETag None
+
+  <LocationMatch "/\.(?!well-known/)">
+    Require all denied
+  </LocationMatch>
+
   <Location "/mathjax/">
-    Header set Cache-Control "public, max-age=31536000, immutable"
+    Header set Cache-Control "max-age=86400"
   </Location>
 </VirtualHost>
 
 <Directory "@DIRECTORY@/site">
-  # Apache does not resolve symlinks when it matches <Directory>, so this also
-  # covers the trees that are linked into the website.
   AllowOverride None
   Options FollowSymLinks
   Require all granted
 
-  Header set X-Content-Type-Options "nosniff"
-  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
 
-  # Tarballs, PDFs, and images are already compressed.
   AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
   AddOutputFilterByType DEFLATE text/javascript application/javascript
   AddOutputFilterByType DEFLATE application/json application/xml image/svg+xml
