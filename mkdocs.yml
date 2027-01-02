@@ -35,11 +35,20 @@ nav:
     - Regression tests: https://cdash.dealii.org/index.html
     - Performance tests: https://cdash.dealii.org/performance/index.html
     - dash.II dashboard: https://cdash.dealii.org/
+  - Learn:
+    - learn/index.md
+    - Tutorial: /current/doxygen/deal.II/Tutorial.html
+    - Code gallery: /current/doxygen/deal.II/CodeGallery.html
+    - Video lectures: https://www.math.colostate.edu/~bangerth/videos.html
   - Help:
-    - getting_help/index.md
-    - FAQ: https://github.com/dealii/dealii/wiki/Frequently-Asked-Questions
-    - Wiki: https://github.com/dealii/dealii/wiki
-    - Contact: getting_help/contact.md
+    - help/index.md
+    - Getting help: help/getting-help.md
+    - General questions: help/general.md
+    - Solving your equation: help/equations.md
+    - Debugging: help/debugging.md
+    - Performance and parallel computing: help/performance.md
+    - Visualization: help/visualization.md
+    - C++: help/cpp.md
   - Publications:
     - Citing deal.II: cite.md
     - Using deal.II: community/publications.md

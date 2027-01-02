@@ -28,7 +28,7 @@ deal.II has extensive documentation and tutorials!
 deal.II is a community project and welcomes participation!
 { .card }
 
-[:material-help: Help](getting_help/index.md){ .md-button .md-button--primary .center }<br>
+[:material-help: Help](help/index.md){ .md-button .md-button--primary .center }<br>
 deal.II provides resources to learn and ask for help!
 { .card }
 

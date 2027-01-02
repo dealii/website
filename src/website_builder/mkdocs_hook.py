@@ -19,6 +19,7 @@ from pathlib import Path
 
 from website_builder.config import load_config
 from website_builder.downloads import generate_downloads
+from website_builder.help import render_help_questions
 from website_builder.publications import render_publications
 from website_builder.releases import render_release_history
 from website_builder.site import external_trees
@@ -36,8 +37,10 @@ _EXTERNAL_LINK = re.compile(
 )
 
 
-def on_page_markdown(markdown: str, **kwargs) -> str:
+def on_page_markdown(markdown: str, page, config, **kwargs) -> str:
     """Replace the markers of generated content."""
+    if "<!-- HELP_QUESTIONS -->" in markdown:
+        markdown = markdown.replace("<!-- HELP_QUESTIONS -->", render_help_questions(config, page))
     for marker, render in _GENERATED.items():
         if marker in markdown:
             markdown = markdown.replace(marker, render(load_config()))
