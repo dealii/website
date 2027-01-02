@@ -673,7 +673,7 @@ are sent to the dash.II instance.
 
 **Note:** Build tests require the designated build directory to be
 completely empty. If you want to specify a build configuration for
-cmake use a [configuration file](/current/users/config.sample)
+cmake use a [configuration file](https://github.com/dealii/dealii/blob/master/contrib/utilities/config.sample)
 to preseed the cache as explained [above](#submitting-test-results):
 
     $ ctest -DCONFIG_FILE="[...]/config.sample" [...]

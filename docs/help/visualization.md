@@ -3,7 +3,7 @@ Visualization
 
 How to read the graphical output of deal.II. For curved cells and higher order
 elements, see the [notes on high-order
-output](https://github.com/dealii/dealii/wiki/Notes-on-visualizing-high-order-output).
+output](/developer/doxygen/deal.II/HighOrderOutput.html) in the manual.
 
 ## The graphical output files don't make sense to me -- they seem to have too many degrees of freedom!
 
