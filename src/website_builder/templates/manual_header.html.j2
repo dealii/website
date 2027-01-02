@@ -6,5 +6,8 @@
 <li><a href="{{ url }}"{% if url.startswith(current) %} aria-current="page"{% endif %}>{{ title }}</a></li>
 {% endfor %}
 </ul>
-<a class="repo" href="{{ repo_url }}" title="GitHub" aria-label="GitHub">{{ repo_icon }}</a>
+<a class="repo" href="{{ repo_url }}" title="GitHub" aria-label="GitHub">{{ repo_icon }}<span>
+{% if stars %}<span title="Stars on GitHub">★ {{ stars }}</span>{% endif %}
+{% if release %}<span title="Latest release">v{{ release }}</span>{% endif %}
+</span></a>
 </nav></header>

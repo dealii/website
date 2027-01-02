@@ -219,7 +219,16 @@ html:has([data-md-color-scheme="slate"]) { color-scheme: dark; }
 }
 
 /* GitHub link */
-.site-repo { color: var(--site-ink); }
+.md-header .site-repo:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--site-ink);
+  font-size: 0.65rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.site-repo span span { display: block; text-align: right; }
 
 /* Search field */
 @media screen and (min-width: 60em) {

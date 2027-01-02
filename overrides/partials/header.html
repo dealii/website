@@ -25,6 +25,10 @@
     {% if config.repo_url %}
       <a class="md-header__button md-icon site-repo" href="{{ config.repo_url }}" title="GitHub" aria-label="GitHub">
         {% include ".icons/fontawesome/brands/github.svg" %}
+        <span>
+          {% if config.extra.stars %}<span title="Stars on GitHub">★ {{ config.extra.stars }}</span>{% endif %}
+          {% if config.extra.release %}<span title="Latest release">v{{ config.extra.release }}</span>{% endif %}
+        </span>
       </a>
     {% endif %}
   </nav>

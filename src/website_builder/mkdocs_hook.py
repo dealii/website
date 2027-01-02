@@ -19,11 +19,12 @@ from pathlib import Path
 
 from website_builder.config import load_config
 from website_builder.downloads import generate_downloads
+from website_builder.github import count_stars
 from website_builder.help import render_help_questions
 from website_builder.manuals import add_header, menu_entries
 from website_builder.news import render_latest_news
 from website_builder.publications import render_publications
-from website_builder.releases import render_release_history
+from website_builder.releases import list_releases, render_release_history
 from website_builder.site import external_trees
 from website_builder.utils import atomic_symlink
 from website_builder.videos import render_video_timeline
@@ -43,6 +44,13 @@ _EXTERNAL_LINK = re.compile(
     r'\b(href|src)="/(large_assets|reports|images|logo|workshop-\d+|deal\d+-preprint\.pdf'
     r'|current|developer|\d+\.\d+\.\d+|mathjax|downloads)(?=[/"#?])'
 )
+
+
+def on_config(config, **kwargs) -> None:
+    """Set what the header shows next to the link to GitHub."""
+    releases = list_releases(load_config())
+    config["extra"]["release"] = str(releases[-1]) if releases else None
+    config["extra"]["stars"] = count_stars(config["repo_name"])
 
 
 def on_nav(nav, **kwargs) -> None:
@@ -95,7 +103,7 @@ def on_post_build(config, **kwargs) -> None:
 
     for name, path in trees.items():
         if name in _MANUALS and (path / "doxygen" / "deal.II").is_dir():
-            add_header(path.resolve(), site_dir / name, name, _menu, config["repo_url"])
+            add_header(path.resolve(), site_dir / name, name, _menu, config["repo_url"], config["extra"])
         else:
             atomic_symlink(path, site_dir / name)
     if tarballs_dir:

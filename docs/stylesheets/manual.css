@@ -87,11 +87,21 @@ html.dark-mode {
   background: var(--site-accent-soft);
   font-weight: 600;
 }
+#site-header .repo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 12px;
+  color: var(--site-ink) !important;
+  font-size: 13px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+#site-header .repo span span { display: block; text-align: right; }
 #site-header .repo svg {
   display: block;
   width: 24px;
   height: 24px;
-  margin: 0 12px;
   fill: var(--site-ink);
 }
 #site-header input, #site-header label { display: none; }

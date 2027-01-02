@@ -48,13 +48,17 @@ def _address(item) -> str:
     return item.url if item.is_link else "/" + item.url.removeprefix("./")
 
 
-def add_header(manual: Path, destination: Path, name: str, menu: list[tuple[str, str]], repo_url: str) -> None:
+def add_header(
+    manual: Path, destination: Path, name: str, menu: list[tuple[str, str]], repo_url: str, extra: dict
+) -> None:
     """Copy a manual to destination with our header. Files that do not change are hard links."""
     header = render_template(
         "manual_header.html.j2",
         menu=menu,
         current=f"/{name}/",
         repo_url=repo_url,
+        stars=extra["stars"],
+        release=extra["release"],
         burger_icon=_icon("material/menu"),
         repo_icon=_icon("fontawesome/brands/github"),
     )
@@ -103,7 +107,7 @@ def _change_page(page: Path, header: str) -> bool:
     title_area = f'{header}{title["top"]}<div id="titlearea">{_version_label(title["version"])}</div>'
     html = html.replace(title[0], title_area, 1)
     html = html.replace('placeholder="Search"', 'placeholder="Search the manual"', 1)
-    html = html.replace("</head>", '<link href="/stylesheets/manual.css?v=2" rel="stylesheet"/>\n</head>', 1)
+    html = html.replace("</head>", '<link href="/stylesheets/manual.css?v=3" rel="stylesheet"/>\n</head>', 1)
     _replace_file(page, html)
     return True
 
