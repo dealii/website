@@ -89,7 +89,8 @@ def _site_state(cfg: Config) -> str:
         git_head(ROOT),
         git_head(publications) if cfg["publications"]["enabled"] else None,
         [str(release) for release in list_releases(cfg)],
-        sorted(external_trees(cfg)),
+        # The target tells whether the developer manual is new.
+        sorted(f"{name} {path.resolve()}" for name, path in external_trees(cfg).items()),
         list_tarballs(tarballs_dir) if tarballs_dir else None,
     ]
     return "\n".join(map(str, state)) + "\n"
