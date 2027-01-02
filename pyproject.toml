@@ -32,3 +32,6 @@ website = "website_builder.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+website_builder = ["redirects.toml"]

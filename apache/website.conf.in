@@ -20,14 +20,11 @@
   CustomLog /var/log/apache2/@HOST@-access.log combined
 
   DocumentRoot @DIRECTORY@/site/current
+  ErrorDocument 404 /404.html
 
-  # Historic locations; keep in sync with src/website_builder/server.py.
+  # From src/website_builder/redirects.toml:
   RewriteEngine on
-  RewriteRule "^/authors\.html$" "/community/team/" [R=301,L]
-  RewriteRule "^/download\.html$" "/current_release/download/" [R=301,L]
-  RewriteRule "^/downloads\.html$" "/current_release/download/" [R=301,L]
-  RewriteRule "^/publications\.html$" "/community/publications/" [R=301,L]
-  RewriteRule "^/code-gallery\.html$" "/gallery_applications/code_gallery/" [R=301,L]
+@REDIRECTS@
 
   Header always set X-Content-Type-Options "nosniff"
   Header always set Content-Security-Policy "frame-ancestors 'self'; base-uri 'self'"
