@@ -449,7 +449,6 @@ html:has([data-md-color-scheme="slate"]) { color-scheme: dark; }
 .md-typeset .home-statements dt { font-weight: 700; color: var(--site-ink); }
 .md-typeset .home-statements dd { margin: 0; text-wrap: pretty; }
 .md-typeset .home-statements dd:not(:last-child) { margin-bottom: 0.6rem; }
-.md-typeset .home-statements a { white-space: nowrap; }
 @media screen and (min-width: 45em) {
   .home-statements { grid-template-columns: max-content 1fr; }
 }

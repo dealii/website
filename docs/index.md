@@ -14,14 +14,15 @@ hide:
 
 <dl class="home-statements" markdown>
 <dt>Mission</dt>
-<dd markdown="span">To provide well-documented tools for solving a broad variety of partial differential equations. ([deal.II documentation](/current/doxygen/deal.II/))</dd>
+<dd markdown="span">To provide well-documented tools for solving a broad variety of partial differential equations.</dd>
 <dt>Vision</dt>
-<dd markdown="span">To be the go-to library for finite element problems, built by an open, inclusive, and participatory community. ([Participate in deal.II](community/participate.md))</dd>
+<dd markdown="span">To be the go-to library for finite element problems, built by an open, inclusive, and participatory community.</dd>
 </dl>
 
 [Install](install/index.md){ .md-button .md-button--primary }
-[Download](install/download.md){ .md-button }
 [Tutorial](/current/doxygen/deal.II/Tutorial.html){ .md-button }
+[Documentation](/current/doxygen/deal.II/){ .md-button }
+[Participate](community/participate.md){ .md-button }
 
 </div>
 </div>
