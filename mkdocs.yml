@@ -53,6 +53,7 @@ nav:
     - How to participate: community/participate.md
     - News: about/news.md
     - Gallery: community/gallery.md
+    - Videos: community/videos.md
     - Development:
       - contribute/index.md
       - GitHub: https://github.com/dealii/dealii
@@ -114,5 +115,5 @@ extra:
       link: https://github.com/dealii/dealii
   generator: false
 extra_css:
-  - stylesheets/extra.css?v=13
+  - stylesheets/extra.css?v=14
 copyright: Copyright &copy; 2023 - 2026 by the deal.II authors

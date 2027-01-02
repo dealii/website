@@ -9,3 +9,4 @@ and that includes you.
 - **[News](../about/news.md):** releases, workshops, and new tutorial programs.
 - **[Gallery](gallery.md):** pictures from simulations, and applications built
   on deal.II.
+- **[Videos](videos.md):** simulations with deal.II, on YouTube.

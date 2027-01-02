@@ -20,14 +20,17 @@ from pathlib import Path
 from website_builder.config import load_config
 from website_builder.downloads import generate_downloads
 from website_builder.help import render_help_questions
+from website_builder.news import render_latest_news
 from website_builder.publications import render_publications
 from website_builder.releases import render_release_history
 from website_builder.site import external_trees
 from website_builder.utils import atomic_symlink
+from website_builder.videos import render_video_timeline
 
 _GENERATED = {
     "<!-- PUBLICATIONS_LIST -->": render_publications,
     "<!-- RELEASE_HISTORY -->": render_release_history,
+    "<!-- LATEST_NEWS -->": render_latest_news,
 }
 
 # Root-relative links into the trees that a build may lack; see external_trees().
@@ -45,6 +48,14 @@ def on_page_markdown(markdown: str, page, config, **kwargs) -> str:
         if marker in markdown:
             markdown = markdown.replace(marker, render(load_config()))
     return markdown
+
+
+def on_page_content(html: str, **kwargs) -> str:
+    """Insert the timeline, whose nested HTML elements Markdown would change."""
+    marker = "<!-- VIDEO_TIMELINE -->"
+    if marker in html:
+        html = html.replace(marker, render_video_timeline())
+    return html
 
 
 def on_post_build(config, **kwargs) -> None:
