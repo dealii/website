@@ -18,23 +18,17 @@ import functools
 import http.server
 from pathlib import Path
 
-# Keep in sync with apache/website.conf.in.
-REDIRECTS = {
-    "/authors.html": "/community/team/",
-    "/download.html": "/current_release/download/",
-    "/downloads.html": "/current_release/download/",
-    "/publications.html": "/community/publications/",
-    "/code-gallery.html": "/gallery_applications/code_gallery/",
-}
+from .redirects import find_redirect
 
 
 class _Handler(http.server.SimpleHTTPRequestHandler):
     def send_head(self):
-        """Redirect historic URLs. The base class calls this for GET and HEAD."""
-        target = REDIRECTS.get(self.path.split("?", 1)[0])
-        if target is None:
+        """Redirect old addresses. The base class calls this for GET and HEAD."""
+        redirect = find_redirect(self.path.split("?", 1)[0], Path(self.directory))
+        if redirect is None:
             return super().send_head()
-        self.send_response(301)
+        target, status = redirect
+        self.send_response(status)
         self.send_header("Location", target)
         self.end_headers()
         return None

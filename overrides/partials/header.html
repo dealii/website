@@ -1,0 +1,37 @@
+{#- Header: logo, main menu, and search in one row -#}
+<script>
+  {
+    const dark = matchMedia("(prefers-color-scheme: dark)");
+    const update = () => { document.body.dataset.mdColorScheme = dark.matches ? "slate" : "default"; };
+    update();
+    dark.addEventListener("change", update);
+    // Show the search field before the scripts are loaded.
+    document.documentElement.classList.replace("no-js", "js");
+  }
+</script>
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="{{ lang.t('header') }}">
+    <label class="md-header__button md-icon" for="__drawer">
+      {% include ".icons/material/menu.svg" %}
+    </label>
+    <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" title="{{ config.site_name | e }}" class="site-brand" data-md-component="logo">
+      <img src="{{ config.theme.logo | url }}" alt=""><span>deal.II</span>
+    </a>
+    {% include "partials/tabs.html" %}
+    {% if "material/search" in config.plugins %}
+      <label class="md-header__button md-icon" for="__search">
+        {% include ".icons/material/magnify.svg" %}
+      </label>
+      {% include "partials/search.html" %}
+    {% endif %}
+    {% if config.repo_url %}
+      <a class="md-header__button md-icon site-repo" href="{{ config.repo_url }}" title="GitHub" aria-label="GitHub">
+        {% include ".icons/fontawesome/brands/github.svg" %}
+        <span>
+          {% if config.extra.stars %}<span title="Stars on GitHub">★ {{ config.extra.stars }}</span>{% endif %}
+          {% if config.extra.release %}<span title="Latest release">v{{ config.extra.release }}</span>{% endif %}
+        </span>
+      </a>
+    {% endif %}
+  </nav>
+</header>

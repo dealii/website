@@ -1,0 +1,55 @@
+# -----------------------------------------------------------------------------
+#
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
+# Copyright (C) 2012 - 2023 by the deal.II authors
+#
+# This file is part of the deal.II library.
+#
+# Detailed license information governing the source code and contributions
+# can be found in LICENSE.md and CONTRIBUTING.md at the top level directory.
+#
+# -----------------------------------------------------------------------------
+
+# Redirects of addresses that changed. `make` renders them into the Apache
+# configuration, and `website serve` applies them locally.
+
+# Permanent redirects (301). A key that ends in "/" also matches without it.
+[permanent]
+"/authors.html" = "/community/team/"
+"/download.html" = "/install/download/"
+"/downloads.html" = "/install/download/"
+"/publications.html" = "/community/publications/"
+"/code-gallery.html" = "/current/doxygen/deal.II/CodeGallery.html"
+"/community/citing/" = "/cite/"
+"/current_release/" = "/versions/"
+"/current_release/download/" = "/install/download/"
+"/current_release/older_releases/" = "/versions/"
+"/development/" = "/install/download/"
+"/gallery_applications/" = "/community/gallery/"
+"/gallery_applications/applications/" = "/community/gallery/"
+"/gallery_applications/code_gallery/" = "/current/doxygen/deal.II/CodeGallery.html"
+"/gallery_applications/gallery/" = "/community/gallery/"
+"/getting_help/" = "/help/"
+"/getting_help/contact/" = "/help/getting-help/"
+
+# Redirects to other websites (302), whose addresses may change. Released versions
+# of the documentation link to them, so the keys have to stay.
+[temporary]
+"/videos/" = "https://www.math.colostate.edu/~bangerth/videos.html"
+
+# Pages that used to be in /current/, /developer/, and /X.Y.Z/. These redirects (301)
+# only apply if the version does not have the page. Targets without a leading "/" are
+# in the directory of the same version; "*" matches any file name.
+[documentation]
+"index.html" = "doxygen/deal.II/"
+"readme.html" = "doxygen/deal.II/Installation.html"
+"users/cmake_dealii.html" = "doxygen/deal.II/ConfigurationOptions.html"
+"users/cmake_user.html" = "doxygen/deal.II/CMakeUserProjects.html"
+"users/testsuite.html" = "doxygen/deal.II/TestsuiteUserProjects.html"
+"users/gdb.html" = "doxygen/deal.II/DebuggingWithGDB.html"
+"external-libs/*.html" = "doxygen/deal.II/ExternalLibraries.html"
+"developers/cmake-internals.html" = "/contribute/cmake-internals/"
+"developers/packaging.html" = "/contribute/packaging/"
+"developers/porting.html" = "/contribute/porting/"
+"developers/testsuite.html" = "/contribute/testsuite/"
+"developers/writing-documentation.html" = "/contribute/documentation/"

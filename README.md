@@ -74,6 +74,9 @@ systemctl enable --now website-update.timer
 
 ## Notes
 
-- To add to the timeline, access this Google spreadsheet (request write access):
-  <https://docs.google.com/spreadsheets/d/1FYT2_aIxZT4VFJeJDrqAu5out9HwCDwsxWU299e5hlk/edit?gid=0#gid=0>
-  (generated with <https://timeline.knightlab.com/#help>).
+- The timeline with videos on the home page is generated from
+  [`docs/community/videos.md`](docs/community/videos.md). The comment at the top of that
+  page explains how to add a video.
+- The manuals in `/current/` and `/developer/` get the header of the website, see
+  `src/website_builder/manuals.py`. The website is not updated if the title is missing in
+  many pages, for example because a new version of doxygen changed its HTML code.

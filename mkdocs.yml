@@ -2,59 +2,87 @@ site_name: The deal.II Finite Element Library
 site_url:  https://www.dealii.org/
 repo_name: dealii/dealii
 repo_url:  https://github.com/dealii/dealii
-plugins: []
+plugins:
+  - search
+validation:
+  links:
+    anchors: warn
+    absolute_links: info
+    unrecognized_links: warn
 hooks:
   - src/website_builder/mkdocs_hook.py
 nav:
-  - Home: index.md
   - About:
-    - about/index.md
-    - News: about/news.md
-    - Getting Help:
-      - getting_help/index.md
-      - FAQ: https://github.com/dealii/dealii/wiki/Frequently-Asked-Questions
-      - Wiki: https://github.com/dealii/dealii/wiki
-      - Contact: getting_help/contact.md
-    - Community:
-      - community/index.md
-      - Team: community/team.md
-      - Citing deal.II: community/citing.md
-      - Publications on deal.II details: community/publications-details.md
-      - Publications using deal.II: community/publications.md
-      - Best papers: community/best_paper_award.md
+    - What is deal.II?: about/index.md
+    - Team: community/team.md
     - Funding: about/funding.md
-    - Logo: about/logo.md
-  - Current Release:
-    - current_release/index.md
-    - Download: current_release/download.md
-    - README: /current/readme.html
-    - Documentation: /current/doxygen/deal.II/
-    - Tutorials: /current/doxygen/deal.II/Tutorial.html
+    - License and logo: about/logo.md
+  - Install:
+    - install/index.md
+    - Download: install/download.md
+    - Linux: install/linux.md
+    - macOS: install/macos.md
+    - Windows: install/windows.md
+    - Docker and virtual machine: install/containers.md
+    - "Clusters: candi and Spack": install/clusters.md
+    - From source: install/source.md
+    - Release history: versions.md
+  - Manual 9.8.0: /current/doxygen/deal.II/
+  - Manual (development): /developer/doxygen/deal.II/
+  - Learn:
+    - learn/index.md
+    - Tutorial: /current/doxygen/deal.II/Tutorial.html
+    - Code gallery: /current/doxygen/deal.II/CodeGallery.html
     - Video lectures: https://www.math.colostate.edu/~bangerth/videos.html
-    - current_release/older_releases.md
-  - Development:
-    - development/index.md
-    - GitHub repository: https://github.com/dealii/dealii
-    - README: /developer/readme.html
-    - Documentation: /developer/doxygen/deal.II/
-    - Tutorials: /developer/doxygen/deal.II/Tutorial.html
-    - Video lectures: https://www.math.colostate.edu/~bangerth/videos.html
-    - Regression tests: https://cdash.dealii.org/index.html
-    - Performance tests: https://cdash.dealii.org/performance/index.html
-    - dash.II dashboard: https://cdash.dealii.org/
-  - Gallery & Applications:
-    - gallery_applications/index.md
-    - Image Gallery: gallery_applications/gallery.md
-    - Code Gallery: gallery_applications/code_gallery.md
-    - gallery_applications/applications.md
+  - Help:
+    - help/index.md
+    - Getting help: help/getting-help.md
+    - General questions: help/general.md
+    - Solving your equation: help/equations.md
+    - Debugging: help/debugging.md
+    - Performance and parallel computing: help/performance.md
+    - Visualization: help/visualization.md
+    - C++: help/cpp.md
+  - Publications:
+    - Citing deal.II: cite.md
+    - Using deal.II: community/publications.md
+    - On deal.II details: community/publications-details.md
+    - Best Paper Award: community/best_paper_award.md
+  - Community:
+    - community/index.md
+    - How to participate: community/participate.md
+    - News: about/news.md
+    - Gallery: community/gallery.md
+    - Videos: community/videos.md
+    - Development:
+      - contribute/index.md
+      - GitHub: https://github.com/dealii/dealii
+      - Regression tests: https://cdash.dealii.org/index.html
+      - Performance tests: https://cdash.dealii.org/performance/index.html
+      - Coding style: contribute/style.md
+      - Writing documentation: contribute/documentation.md
+      - Testsuite: contribute/testsuite.md
+      - CMake internals: contribute/cmake-internals.md
+      - Porting: contribute/porting.md
+      - Packaging: contribute/packaging.md
+      - DOIs for programs: contribute/gallery-doi.md
 markdown_extensions:
   - attr_list
   - md_in_html
+  - sane_lists
   - markdown_include.include:
       base_path: docs
   - admonition
   - pymdownx.blocks.html
   - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - toc:
+      permalink: true
+      toc_depth: 2-3
+      title: On this page
   - pymdownx.emoji:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
@@ -64,26 +92,21 @@ theme:
   custom_dir: overrides
   features:
     - navigation.tabs
+    - navigation.tabs.sticky
     - navigation.sections
     - navigation.expand
     - navigation.top
     - navigation.indexes
-    - navigation.path
-    - header.autohide
-    - toc.integrate
     - toc.follow
     - content.code.copy
-  font:
-    text: Roboto
-    code: Roboto Mono
+  font: false
   icon:
     repo: fontawesome/brands/github
   logo:    assets/logo-mark-header.svg
   favicon: assets/favicon.png
   palette:
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
-      primary: blue grey
+    scheme: default
+    primary: blue grey
 extra:
   homepage: /
   social:
@@ -91,5 +114,5 @@ extra:
       link: https://github.com/dealii/dealii
   generator: false
 extra_css:
-  - stylesheets/extra.css?v=3
+  - stylesheets/extra.css?v=18
 copyright: Copyright &copy; 2023 - 2026 by the deal.II authors

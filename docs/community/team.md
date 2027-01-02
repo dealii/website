@@ -1,6 +1,6 @@
-deal.II is a global project: It is run by a group of principal developers, and a very large number of contributors have provided substantial patches over the years.
-
-[TOC]
+deal.II is a global project: It is run by a group of principal developers, and a
+very large number of contributors have provided substantial patches over the
+years.
 
 Principal Developers
 --------------------
@@ -39,7 +39,7 @@ Principal Developers
 <br>Ruhr University Bochum, Germany (since 2013)
 { .card }
 
-[__Matthias Maier__](http:///www.math.tamu.edu/~maier/)
+[__Matthias Maier__](http://www.math.tamu.edu/~maier/)
 <br>Texas A&M University, College Station, TX, USA (since 2013)
 { .card }
 
@@ -72,7 +72,11 @@ Developers emeriti
 Contributors
 ------------
 
-Many people have contributed to deal.II over the years, many of them very substantial parts of the library. Their work is greatly appreciated: No open source project can survive without a community. The following people (in alphabetical order) have contributed to the library, with many more who have sent in fixes and small enhancements -- thank you!
+Many people have contributed to deal.II over the years, many of them very
+substantial parts of the library. Their work is greatly appreciated: No open
+source project can survive without a community. The following people (in
+alphabetical order) have contributed to the library, with many more who have
+sent in fixes and small enhancements -- thank you!
 
 /// html | div[style='-moz-column-count: 3; -webkit-column-count: 3; column-count: 3;']
 
@@ -210,7 +214,6 @@ Many people have contributed to deal.II over the years, many of them very substa
 1. Brandon Gleeson
 1. Anne Glerum
 1. Christoph Goering
-1. Robin Goermer
 1. Christian Goll
 1. Sebastian Gonzalez-Pintor
 1. Krishnakumar Gopalakrishnan
@@ -414,7 +417,6 @@ Many people have contributed to deal.II over the years, many of them very substa
 1. Alberto Sartori
 1. Malik Scheifinger
 1. Sam Scheuerman
-1. Samuel Scheuerman
 1. Michael Schlottke-Lakemper
 1. Torsten Schmid
 1. Christoph Schmidt
@@ -435,7 +437,6 @@ Many people have contributed to deal.II over the years, many of them very substa
 1. Daniel Shapero
 1. Natasha S. Sharma
 1. Jason Sheldon
-1. Qingyuan Shi
 1. Qingyuan Shi
 1. Doug Shi-Dong
 1. Ben Shields
@@ -476,7 +477,6 @@ Many people have contributed to deal.II over the years, many of them very substa
 1. Mikael Vaillant
 1. Ferdinand Vanmaele
 1. Antoni Vidal
-1. Vinayak Vijay
 1. Vinayak Vijay
 1. Kuljit S. Virk
 1. Heikki Virtanen

@@ -46,8 +46,10 @@ $(VENV)/bin/website: pyproject.toml
 
 templates:
 	@mkdir -p bin
+	@PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 $(PYTHON) -m website_builder.redirects > bin/redirects.conf
 	@for file in $(TEMPLATES); do \
-	  sed 's|@DIRECTORY@|$(CURDIR)|g; s|@USER@|$(OWNER)|g; s|@HOME@|$(OWNER_HOME)|g; s|@HOST@|$(HOST)|g' \
+	  sed -e 's|@DIRECTORY@|$(CURDIR)|g; s|@USER@|$(OWNER)|g; s|@HOME@|$(OWNER_HOME)|g; s|@HOST@|$(HOST)|g' \
+	    -e '/^@REDIRECTS@$$/{r bin/redirects.conf' -e 'd}' \
 	    "$$file" > "bin/$$(basename "$$file" .in)" || exit 1; \
 	done
 	@echo "Rendered Apache and systemd templates in bin/ for HOST=$(HOST)"
@@ -60,4 +62,4 @@ check build update serve: venv
 	@bin/website $@
 
 clean:
-	rm -rf $(VENV) bin/website bin/website.conf bin/website-*.service bin/website-*.timer
+	rm -rf $(VENV) bin/website bin/redirects.conf bin/website.conf bin/website-*.service bin/website-*.timer
