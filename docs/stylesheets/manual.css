@@ -186,3 +186,13 @@ div.contents center:has(> iframe) {
   overflow-x: auto;
   box-sizing: border-box;
 }
+
+/* Inline code of doxygen 1.19 */
+span.tt {
+  padding: 2px 6px;
+  border: 1px solid var(--separator-color);
+  border-radius: var(--border-radius-small);
+  background: var(--code-background) !important;
+  font-family: var(--font-family-monospace);
+  font-size: var(--code-font-size);
+}

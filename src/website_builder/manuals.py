@@ -103,7 +103,7 @@ def _change_page(page: Path, header: str) -> bool:
     title_area = f'{header}{title["top"]}<div id="titlearea">{_version_label(title["version"])}</div>'
     html = html.replace(title[0], title_area, 1)
     html = html.replace('placeholder="Search"', 'placeholder="Search the manual"', 1)
-    html = html.replace("</head>", '<link href="/stylesheets/manual.css?v=1" rel="stylesheet"/>\n</head>', 1)
+    html = html.replace("</head>", '<link href="/stylesheets/manual.css?v=2" rel="stylesheet"/>\n</head>', 1)
     _replace_file(page, html)
     return True
 
