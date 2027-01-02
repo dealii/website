@@ -17,24 +17,18 @@ nav:
     - Team: community/team.md
     - Funding: about/funding.md
     - License and logo: about/logo.md
-  - Current Release:
-    - current_release/index.md
-    - Download: current_release/download.md
-    - README: /current/readme.html
-    - Documentation: /current/doxygen/deal.II/
-    - Tutorials: /current/doxygen/deal.II/Tutorial.html
-    - Video lectures: https://www.math.colostate.edu/~bangerth/videos.html
-    - current_release/older_releases.md
-  - Development:
-    - development/index.md
-    - GitHub repository: https://github.com/dealii/dealii
-    - README: /developer/readme.html
-    - Documentation: /developer/doxygen/deal.II/
-    - Tutorials: /developer/doxygen/deal.II/Tutorial.html
-    - Video lectures: https://www.math.colostate.edu/~bangerth/videos.html
-    - Regression tests: https://cdash.dealii.org/index.html
-    - Performance tests: https://cdash.dealii.org/performance/index.html
-    - dash.II dashboard: https://cdash.dealii.org/
+  - Install:
+    - install/index.md
+    - Download: install/download.md
+    - Linux: install/linux.md
+    - macOS: install/macos.md
+    - Windows: install/windows.md
+    - Docker and virtual machine: install/containers.md
+    - "Clusters: candi and Spack": install/clusters.md
+    - From source: install/source.md
+    - Release history: versions.md
+  - Manual 9.8.0: /current/doxygen/deal.II/
+  - Manual (development): /developer/doxygen/deal.II/
   - Learn:
     - learn/index.md
     - Tutorial: /current/doxygen/deal.II/Tutorial.html

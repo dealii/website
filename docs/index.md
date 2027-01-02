@@ -16,7 +16,7 @@ title: deal.II
 
 <div class="grid" markdown>
 
-[:octicons-download-16: Download](current_release/download.md){ .md-button .md-button--primary .center }<br>
+[:octicons-download-16: Download](install/download.md){ .md-button .md-button--primary .center }<br>
 deal.II is open source and available for free!
 { .card }
 
@@ -42,7 +42,7 @@ winners of the [best deal.II-based paper award of 2025](community/best_paper_awa
 "Using subducting plate motion to constrain Cascadia slab geometry and interface strength"!
 
 - 2026/08/09: **Version 9.8.0 released**:
-deal.II version 9.8.0 was released today. A full list of changes can be found [here](/developer/doxygen/deal.II/changes_between_9_7_1_and_9_8_0.html) and a long description of changes is in the manuscript [here](/deal98-preprint.pdf). Download links are on the [download](current_release/download.md) page, or the [release page on github](https://github.com/dealii/dealii/releases).
+deal.II version 9.8.0 was released today. A full list of changes can be found [here](/developer/doxygen/deal.II/changes_between_9_7_1_and_9_8_0.html) and a long description of changes is in the manuscript [here](/deal98-preprint.pdf). Download links are on the [download](install/download.md) page, or the [release page on github](https://github.com/dealii/dealii/releases).
 
 - 2026/05/11: New tutorial programs [step-98](/developer/doxygen/deal.II/step_98.html)
 and [step-100](/developer/doxygen/deal.II/step_100.html): step-98 shows
