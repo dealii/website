@@ -56,8 +56,21 @@ nav:
     - Best Paper Award: community/best_paper_award.md
   - Community:
     - community/index.md
+    - How to participate: community/participate.md
     - News: about/news.md
     - Gallery: community/gallery.md
+    - Development:
+      - contribute/index.md
+      - GitHub: https://github.com/dealii/dealii
+      - Regression tests: https://cdash.dealii.org/index.html
+      - Performance tests: https://cdash.dealii.org/performance/index.html
+      - Coding style: contribute/style.md
+      - Writing documentation: contribute/documentation.md
+      - Testsuite: contribute/testsuite.md
+      - CMake internals: contribute/cmake-internals.md
+      - Porting: contribute/porting.md
+      - Packaging: contribute/packaging.md
+      - DOIs for programs: contribute/gallery-doi.md
 markdown_extensions:
   - attr_list
   - md_in_html
