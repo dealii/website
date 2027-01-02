@@ -84,7 +84,7 @@
   font-family: "Space Grotesk";
   font-style: normal;
   font-weight: 700;
-  font-display: swap;
+  font-display: block;
   src: url("../assets/fonts/SpaceGrotesk-Bold.woff2") format("woff2");
 }
 
@@ -104,7 +104,7 @@
 .md-typeset .logo-preview--mark img { width: 6rem; }
 
 /* Base font size and colors */
-html { font-size: 125%; }
+html { font-size: 125%; overflow-y: scroll; }
 
 :root, [data-md-color-scheme="default"] {
   --site-ink: #17202b;
@@ -181,7 +181,8 @@ html:has([data-md-color-scheme="slate"]) { color-scheme: dark; }
   letter-spacing: -0.02em;
   font-feature-settings: "ss05" 1;
 }
-.site-brand img { height: 1.9rem; width: auto; display: block; }
+.site-brand img { height: 1.9rem; width: 1.9rem; display: block; }
+.site-brand span { width: 3.75rem; white-space: nowrap; }
 
 /* Main menu */
 .md-header .md-tabs {
@@ -215,7 +216,6 @@ html:has([data-md-color-scheme="slate"]) { color-scheme: dark; }
 .md-tabs__item--active .md-tabs__link {
   color: var(--site-accent);
   background: var(--site-accent-soft);
-  font-weight: 600;
 }
 
 /* GitHub link */

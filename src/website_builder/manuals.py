@@ -31,6 +31,11 @@ _TITLE_AREA = re.compile(
     flags=re.DOTALL,
 )
 
+_HEAD = """\
+<link rel="preload" href="/assets/fonts/SpaceGrotesk-Bold.woff2" as="font" type="font/woff2" crossorigin/>
+<link href="/stylesheets/manual.css?v=5" rel="stylesheet"/>
+"""
+
 # Below this width in pixels, the website shows its menu behind a button; see extra.css.
 _BUTTON_WIDTH = 1220
 _MEDIA_BLOCK = re.compile(r"^@media[^{]*76[78]px.*?^\}", flags=re.DOTALL | re.MULTILINE)
@@ -107,7 +112,7 @@ def _change_page(page: Path, header: str) -> bool:
     title_area = f'{header}{title["top"]}<div id="titlearea">{_version_label(title["version"])}</div>'
     html = html.replace(title[0], title_area, 1)
     html = html.replace('placeholder="Search"', 'placeholder="Search the manual"', 1)
-    html = html.replace("</head>", '<link href="/stylesheets/manual.css?v=3" rel="stylesheet"/>\n</head>', 1)
+    html = html.replace("</head>", _HEAD + "</head>", 1)
     _replace_file(page, html)
     return True
 

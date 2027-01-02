@@ -114,5 +114,5 @@ extra:
       link: https://github.com/dealii/dealii
   generator: false
 extra_css:
-  - stylesheets/extra.css?v=16
+  - stylesheets/extra.css?v=18
 copyright: Copyright &copy; 2023 - 2026 by the deal.II authors
