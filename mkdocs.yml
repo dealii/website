@@ -12,24 +12,11 @@ validation:
 hooks:
   - src/website_builder/mkdocs_hook.py
 nav:
-  - Home: index.md
   - About:
-    - about/index.md
-    - News: about/news.md
-    - Getting Help:
-      - getting_help/index.md
-      - FAQ: https://github.com/dealii/dealii/wiki/Frequently-Asked-Questions
-      - Wiki: https://github.com/dealii/dealii/wiki
-      - Contact: getting_help/contact.md
-    - Community:
-      - community/index.md
-      - Team: community/team.md
-      - Citing deal.II: community/citing.md
-      - Publications on deal.II details: community/publications-details.md
-      - Publications using deal.II: community/publications.md
-      - Best papers: community/best_paper_award.md
+    - What is deal.II?: about/index.md
+    - Team: community/team.md
     - Funding: about/funding.md
-    - Logo: about/logo.md
+    - License and logo: about/logo.md
   - Current Release:
     - current_release/index.md
     - Download: current_release/download.md
@@ -48,11 +35,20 @@ nav:
     - Regression tests: https://cdash.dealii.org/index.html
     - Performance tests: https://cdash.dealii.org/performance/index.html
     - dash.II dashboard: https://cdash.dealii.org/
-  - Gallery & Applications:
-    - gallery_applications/index.md
-    - Image Gallery: gallery_applications/gallery.md
-    - Code Gallery: gallery_applications/code_gallery.md
-    - gallery_applications/applications.md
+  - Help:
+    - getting_help/index.md
+    - FAQ: https://github.com/dealii/dealii/wiki/Frequently-Asked-Questions
+    - Wiki: https://github.com/dealii/dealii/wiki
+    - Contact: getting_help/contact.md
+  - Publications:
+    - Citing deal.II: cite.md
+    - Using deal.II: community/publications.md
+    - On deal.II details: community/publications-details.md
+    - Best Paper Award: community/best_paper_award.md
+  - Community:
+    - community/index.md
+    - News: about/news.md
+    - Gallery: community/gallery.md
 markdown_extensions:
   - attr_list
   - md_in_html

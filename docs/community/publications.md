@@ -10,7 +10,7 @@ Publications using deal.II
 
     If you have published anything,
     including Diploma, Masters or PhD theses, please
-    [cite the relevant deal.II papers](citing.md) and
+    [cite the relevant deal.II papers](../cite.md) and
     <a href="https://github.com/dealii/publication-list/blob/master/README.md">let
     us know about your publication</a>!
 
