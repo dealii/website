@@ -1,4 +1,12 @@
 {#- Header: logo, main menu, and search in one row -#}
+<script>
+  {
+    const dark = matchMedia("(prefers-color-scheme: dark)");
+    const update = () => { document.body.dataset.mdColorScheme = dark.matches ? "slate" : "default"; };
+    update();
+    dark.addEventListener("change", update);
+  }
+</script>
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="{{ lang.t('header') }}">
     <label class="md-header__button md-icon" for="__drawer">
