@@ -274,7 +274,7 @@ Comparison file can actually be named in a more complex way than
 just `category/test.output`. In pseudo code:
 
     category/test.[with_<string>(<=|>=|=|<|>)<on|off|version>.]*
-                  [mpirun=<N|all>.][threads=<N|all>.][expect=<y>.][exclusive.][<debug|release>.](output|run_only)
+                  [mpirun=<N|max>.][threads=<N|max>.][expect=<y>.][exclusive.][<debug|release>.](output|run_only)
 
 Normally, a test will be set up so that it runs twice, once in debug and
 once in release configuration.
