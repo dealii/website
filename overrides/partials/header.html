@@ -1,0 +1,23 @@
+{#- Header: logo, main menu, and search in one row -#}
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="{{ lang.t('header') }}">
+    <label class="md-header__button md-icon" for="__drawer">
+      {% include ".icons/material/menu.svg" %}
+    </label>
+    <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" title="{{ config.site_name | e }}" class="site-brand" data-md-component="logo">
+      <img src="{{ config.theme.logo | url }}" alt=""><span>deal.II</span>
+    </a>
+    {% include "partials/tabs.html" %}
+    {% if "material/search" in config.plugins %}
+      <label class="md-header__button md-icon" for="__search">
+        {% include ".icons/material/magnify.svg" %}
+      </label>
+      {% include "partials/search.html" %}
+    {% endif %}
+    {% if config.repo_url %}
+      <a class="md-header__button md-icon site-repo" href="{{ config.repo_url }}" title="GitHub" aria-label="GitHub">
+        {% include ".icons/fontawesome/brands/github.svg" %}
+      </a>
+    {% endif %}
+  </nav>
+</header>
